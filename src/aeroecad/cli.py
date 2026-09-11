@@ -43,6 +43,12 @@ from .impact_intent_protocol import DEFAULT_BASELINE_SCORES as INTENT_BASELINE_S
 from .impact_intent_protocol import DEFAULT_PREDICTIONS as INTENT_SEPARATED_PREDICTIONS
 from .impact_intent_protocol import DEFAULT_SCORES as INTENT_SEPARATED_SCORES
 from .impact_intent_protocol import prepare_oracle_separated_package, run_oracle_free_baselines, run_oracle_free_predictions, score_frozen_baselines, score_frozen_predictions
+from .impact_scalability import DEFAULT_CANDIDATE_COUNTS as SCALABILITY_CANDIDATE_COUNTS
+from .impact_scalability import DEFAULT_DESIGN_SIZES as SCALABILITY_DESIGN_SIZES
+from .impact_scalability import DEFAULT_FIXED_CANDIDATE_COUNT as SCALABILITY_FIXED_CANDIDATE_COUNT
+from .impact_scalability import DEFAULT_FIXED_DESIGN_SIZE as SCALABILITY_FIXED_DESIGN_SIZE
+from .impact_scalability import DEFAULT_OUTPUT as SCALABILITY_OUTPUT
+from .impact_scalability import run_scalability_benchmark
 from .llm_evaluation import run_llm_experiment
 from .llm_repair import REPAIR_MODES
 from .llm_review import LLM_MODES
@@ -209,6 +215,22 @@ def _parser() -> argparse.ArgumentParser:
     intent_heldout.add_argument("--source-registry", type=Path, default=Path("data/source_registry.json"))
     intent_heldout.add_argument("--seed", type=int, default=INTENT_HELDOUT_SEED)
     intent_heldout.add_argument("--cases-per-type", type=int, default=INTENT_HELDOUT_CASES_PER_TYPE)
+    scalability = subparsers.add_parser(
+        "impact-intent-scalability",
+        help="Measure deterministic intent-graph scaling without model or oracle calls",
+    )
+    scalability.add_argument("--output-dir", type=Path, default=SCALABILITY_OUTPUT)
+    scalability.add_argument("--design-sizes", nargs="+", type=int, default=list(SCALABILITY_DESIGN_SIZES))
+    scalability.add_argument(
+        "--candidate-counts", nargs="+", type=int, default=list(SCALABILITY_CANDIDATE_COUNTS)
+    )
+    scalability.add_argument("--fixed-design-size", type=int, default=SCALABILITY_FIXED_DESIGN_SIZE)
+    scalability.add_argument("--fixed-candidate-count", type=int, default=SCALABILITY_FIXED_CANDIDATE_COUNT)
+    scalability.add_argument("--repetitions", type=int, default=3)
+    scalability.add_argument("--max-depth", type=int, default=3)
+    scalability.add_argument("--seed", type=int, default=1907)
+    scalability.add_argument("--skip-memory-profile", action="store_true")
+    scalability.add_argument("--full-factorial", action="store_true")
     return parser
 
 
@@ -361,6 +383,29 @@ def main() -> None:
             "model_input_sha256": package_manifest["model_input_sha256"], "oracle_sha256": package_manifest["oracle_sha256"],
             "prompt_version_frozen": benchmark_manifest["prompt_version_frozen"], "posthoc_tuning_allowed": False,
             "llm_calls": 0,
+        }, indent=2))
+        return
+    if args.command == "impact-intent-scalability":
+        summary = run_scalability_benchmark(
+            output_dir=args.output_dir,
+            design_sizes=tuple(args.design_sizes),
+            candidate_counts=tuple(args.candidate_counts),
+            fixed_design_size=args.fixed_design_size,
+            fixed_candidate_count=args.fixed_candidate_count,
+            repetitions=args.repetitions,
+            max_depth=args.max_depth,
+            seed=args.seed,
+            memory_profile=not args.skip_memory_profile,
+            full_factorial=args.full_factorial,
+        )
+        print(json.dumps({
+            "status": "complete",
+            "benchmark_id": summary["manifest"]["benchmark_id"],
+            "configuration_count": summary["manifest"]["configuration_count"],
+            "experimental_design": summary["manifest"]["experimental_design"],
+            "llm_calls": 0,
+            "oracle_loaded": False,
+            "results": str(args.output_dir),
         }, indent=2))
         return
     if args.command == "llm-experiment":
