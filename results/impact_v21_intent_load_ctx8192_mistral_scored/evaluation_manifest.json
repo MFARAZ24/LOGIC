@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-CANDIDATE-LOAD-1.0-MISTRAL_7B_INTENT_LOAD_SCALING-SCORE-2.1",
+  "pipeline_version": "2.1.0",
+  "num_ctx": 8192,
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-CANDIDATE-LOAD-1.0",
+  "model_input_sha256": "1270c3272f3f888e4c855a13f402bbe72f9d55d573226a124430ef53fa34357d",
+  "oracle_free_design_sha256": "e4c738ea941620914cc6385177ebc4d56b5cfd8cc975ce8417360923743f5bea",
+  "oracle_sha256": "9cb9cd98a78640a004ff815a8a83afeca60730ede3e5593e56cb6c90f8c7047c",
+  "prediction_sha256": "2a5c3992fa7d39c39b4b9f5e069b456a439fe6bd8c166599bf0a7c9739634232",
+  "prediction_file_unchanged_during_scoring": true,
+  "inference_and_scoring_processes_separate": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "metric_generation": "deterministic_offline",
+  "posthoc_tuning_allowed": false,
+  "production_modifications_allowed": false
+}
