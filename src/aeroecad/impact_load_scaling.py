@@ -17,12 +17,14 @@ from .impact_scalability import generate_scalability_case
 from .ollama import OllamaClient
 
 DEFAULT_PACKAGE = Path("benchmark/v20/intent_candidate_load")
-DEFAULT_PREDICTIONS = Path("results/impact_v20_intent_load_predictions")
-DEFAULT_SCORES = Path("results/impact_v20_intent_load_scored")
+DEFAULT_PREDICTIONS = Path("results/impact_v21_intent_load_ctx8192_predictions")
+DEFAULT_SCORES = Path("results/impact_v21_intent_load_ctx8192_scored")
 DEFAULT_CANDIDATE_COUNTS = (4, 16, 64)
 DEFAULT_MODELS = ("qwen2.5:7b", "llama3.1:8b", "mistral:7b")
+DEFAULT_NUM_CTX = 8192
 PACKAGE_ID = "AEROELECBENCH-IMPACT-INTENT-CANDIDATE-LOAD-1.0"
-PIPELINE_VERSION = "2.0.0"
+PACKAGE_PIPELINE_VERSION = "2.0.0"
+PIPELINE_VERSION = "2.1.0"
 INPUT_FILE = "model_inputs.jsonl"
 DESIGN_FILE = "oracle_free_designs.jsonl"
 ORACLE_FILE = "oracle_reference.jsonl"
@@ -159,7 +161,7 @@ def prepare_load_scaling_package(
     input_path, design_path, oracle_path = package / INPUT_FILE, package / DESIGN_FILE, package / ORACLE_FILE
     _write_jsonl(input_path, inputs); _write_jsonl(design_path, designs); _write_jsonl(oracle_path, oracles)
     manifest = {
-        "package_id": PACKAGE_ID, "pipeline_version": PIPELINE_VERSION,
+        "package_id": PACKAGE_ID, "pipeline_version": PACKAGE_PIPELINE_VERSION,
         "intent_prompt_version": PROMPT_VERSION, "graph_nodes": graph_nodes,
         "candidate_counts": list(counts), "trials_per_candidate_count": trials_per_count,
         "scenario_count": len(inputs), "seed": seed, "max_depth": max_depth,
@@ -186,7 +188,7 @@ def _load_oracle_free_package(package_dir: str | Path) -> tuple[list[dict[str, A
     if not manifest_path.exists():
         raise FileNotFoundError(f"Package manifest not found: {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("package_id") != PACKAGE_ID or manifest.get("pipeline_version") != PIPELINE_VERSION:
+    if manifest.get("package_id") != PACKAGE_ID or manifest.get("pipeline_version") != PACKAGE_PIPELINE_VERSION:
         raise ValueError("Unsupported candidate-load package identity")
     input_path, design_path = package / manifest["model_input_file"], package / manifest["oracle_free_design_file"]
     if _sha256(input_path) != manifest.get("model_input_sha256") or _sha256(design_path) != manifest.get("oracle_free_design_sha256"):
@@ -208,7 +210,7 @@ def _joined_scenario(row: dict[str, Any], design: dict[str, Any]) -> dict[str, A
     }
 
 
-def _read_existing_predictions(path: Path, model: str, manifest: dict[str, Any], allowed_ids: set[str]) -> dict[str, dict[str, Any]]:
+def _read_existing_predictions(path: Path, model: str, manifest: dict[str, Any], allowed_ids: set[str], num_ctx: int) -> dict[str, dict[str, Any]]:
     if not path.exists():
         return {}
     rows = _read_jsonl(path)
@@ -219,6 +221,7 @@ def _read_existing_predictions(path: Path, model: str, manifest: dict[str, Any],
         if (
             row.get("pipeline_version") != PIPELINE_VERSION or row.get("prompt_version") != PROMPT_VERSION
             or row.get("model") != model or row.get("mode") != mode or row.get("package_id") != PACKAGE_ID
+            or row.get("num_ctx") != num_ctx
             or row.get("model_input_sha256") != manifest["model_input_sha256"]
             or row.get("oracle_free_design_sha256") != manifest["oracle_free_design_sha256"]
             or row.get("llm_call_count") != 1
@@ -231,13 +234,15 @@ def _read_existing_predictions(path: Path, model: str, manifest: dict[str, Any],
 def run_load_scaling_predictions(
     model: str = "qwen2.5:7b", package_dir: str | Path = DEFAULT_PACKAGE,
     output_dir: str | Path = DEFAULT_PREDICTIONS, base_url: str = "http://localhost:11434",
-    timeout: float = 900.0, seed: int = 2007, max_tokens: int = 300,
+    timeout: float = 900.0, seed: int = 2007, max_tokens: int = 300, num_ctx: int = DEFAULT_NUM_CTX,
     client: OllamaClient | None = None,
 ) -> dict[str, Any]:
+    if num_ctx <= max_tokens:
+        raise ValueError("num_ctx must exceed max_tokens")
     inputs, designs, package_manifest = _load_oracle_free_package(package_dir)
     output, record_path = Path(output_dir), Path(output_dir) / PREDICTION_FILE
     runtime = client or OllamaClient(base_url, timeout); runtime.ensure_models([model])
-    existing = _read_existing_predictions(record_path, model, package_manifest, {row["scenario_id"] for row in inputs})
+    existing = _read_existing_predictions(record_path, model, package_manifest, {row["scenario_id"] for row in inputs}, num_ctx)
     completed = len(existing)
     print(f"[intent-load] oracle-free model={model} records={completed}/{len(inputs)}; remaining={len(inputs) - completed}", flush=True)
     for index, row in enumerate(inputs, start=1):
@@ -252,7 +257,7 @@ def run_load_scaling_predictions(
         prompt_started = time.perf_counter_ns(); prompt = build_intent_prompt(scenario)
         prompt_build_ms = (time.perf_counter_ns() - prompt_started) / 1_000_000
         llm_started = time.perf_counter_ns()
-        response = runtime.chat(model, SYSTEM_PROMPT, prompt, seed=seed, max_tokens=max_tokens, response_schema=RESPONSE_SCHEMA)
+        response = runtime.chat(model, SYSTEM_PROMPT, prompt, seed=seed, max_tokens=max_tokens, response_schema=RESPONSE_SCHEMA, num_ctx=num_ctx)
         llm_wall_ms = (time.perf_counter_ns() - llm_started) / 1_000_000
         selection, diagnostics = parse_intent_response(response.content, scenario)
         graph_started = time.perf_counter_ns()
@@ -266,6 +271,7 @@ def run_load_scaling_predictions(
             "scenario_id": row["scenario_id"], "configuration_id": row["configuration_id"],
             "candidate_count": len(row["change_inventory"]), "model": model, "mode": load_mode_for_model(model),
             "pipeline_version": PIPELINE_VERSION, "prompt_version": PROMPT_VERSION,
+            "num_ctx": num_ctx,
             "package_id": PACKAGE_ID, "model_input_sha256": package_manifest["model_input_sha256"],
             "oracle_free_design_sha256": package_manifest["oracle_free_design_sha256"], "llm_call_count": 1,
             "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "prompt_utf8_bytes": len(prompt.encode()),
@@ -288,14 +294,14 @@ def run_load_scaling_predictions(
             f"end-to-end={end_to_end_ms / 1000:.1f}s; remaining={len(inputs) - completed}", flush=True,
         )
     manifest = {
-        "prediction_id": f"{PACKAGE_ID}-{load_mode_for_model(model).upper()}-PREDICTIONS-2.0",
+        "prediction_id": f"{PACKAGE_ID}-{load_mode_for_model(model).upper()}-PREDICTIONS-2.1",
         "pipeline_version": PIPELINE_VERSION, "prompt_version": PROMPT_VERSION,
         "package_id": PACKAGE_ID, "model_input_sha256": package_manifest["model_input_sha256"],
         "oracle_free_design_sha256": package_manifest["oracle_free_design_sha256"],
         "prediction_file": PREDICTION_FILE, "prediction_sha256": _sha256(record_path),
         "scenario_count": len(inputs), "candidate_counts": package_manifest["candidate_counts"],
         "model": model, "mode": load_mode_for_model(model), "seed": seed,
-        "temperature": 0, "max_tokens": max_tokens, "llm_call_count": completed,
+        "temperature": 0, "max_tokens": max_tokens, "num_ctx": num_ctx, "llm_call_count": completed,
         "oracle_file_read": False, "oracle_fields_available_to_predictor": False,
         "metrics_generated": False, "expected_labels_written": False,
         "prediction_complete": completed == len(inputs), "posthoc_tuning_allowed": False,
@@ -361,6 +367,9 @@ def score_load_scaling_predictions(
     model = prediction_manifest.get("model")
     if not isinstance(model, str) or not model:
         raise ValueError("Frozen candidate-load model identity is missing")
+    num_ctx = prediction_manifest.get("num_ctx")
+    if not isinstance(num_ctx, int) or num_ctx <= 0:
+        raise ValueError("Frozen candidate-load context identity is missing")
     record_path = predictions / prediction_manifest["prediction_file"]
     prediction_hash = _sha256(record_path)
     if (
@@ -377,7 +386,7 @@ def score_load_scaling_predictions(
     ):
         raise ValueError("Frozen candidate-load prediction identity or hash mismatch")
     oracle_rows = _read_jsonl(oracle_path)
-    records = list(_read_existing_predictions(record_path, model, package_manifest, {row["scenario_id"] for row in inputs}).values())
+    records = list(_read_existing_predictions(record_path, model, package_manifest, {row["scenario_id"] for row in inputs}, num_ctx).values())
     oracle_by_id, record_by_id = {row["scenario_id"]: row for row in oracle_rows}, {row["scenario_id"]: row for row in records}
     expected_ids = {row["scenario_id"] for row in inputs}
     if len(oracle_by_id) != len(oracle_rows) or len(record_by_id) != len(records) or set(oracle_by_id) != expected_ids or set(record_by_id) != expected_ids:
@@ -411,9 +420,9 @@ def score_load_scaling_predictions(
         })
     groups = [_group_metrics([row for row in scored_rows if row["candidate_count"] == count], count) for count in package_manifest["candidate_counts"]]
     aggregate = {
-        "evaluation_id": f"{PACKAGE_ID}-{load_mode_for_model(model).upper()}-SCORE-2.0",
+        "evaluation_id": f"{PACKAGE_ID}-{load_mode_for_model(model).upper()}-SCORE-2.1",
         "pipeline_version": PIPELINE_VERSION, "model": model,
-        "mode": prediction_manifest["mode"], "scenario_count": len(scored_rows),
+        "mode": prediction_manifest["mode"], "num_ctx": num_ctx, "scenario_count": len(scored_rows),
         "by_candidate_count": groups, "overall": _group_metrics(scored_rows, "overall"),
     }
     output = Path(output_dir); output.mkdir(parents=True, exist_ok=True)
@@ -425,6 +434,7 @@ def score_load_scaling_predictions(
         writer = csv.DictWriter(handle, fieldnames=list(flat_rows[0])); writer.writeheader(); writer.writerows(flat_rows)
     score_manifest = {
         "evaluation_id": aggregate["evaluation_id"], "pipeline_version": PIPELINE_VERSION,
+        "num_ctx": num_ctx,
         "package_id": PACKAGE_ID, "model_input_sha256": package_manifest["model_input_sha256"],
         "oracle_free_design_sha256": package_manifest["oracle_free_design_sha256"],
         "oracle_sha256": package_manifest["oracle_sha256"], "prediction_sha256": prediction_hash,

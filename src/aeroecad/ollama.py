@@ -66,11 +66,16 @@ class OllamaClient:
             raise OllamaError(f"Requested model(s) are not installed: {', '.join(missing)}. Available models: {', '.join(available) or 'none'}")
         return available
 
-    def chat(self, model: str, system: str, user: str, seed: int = 2027, max_tokens: int = 1200, keep_alive: str = "20m", response_schema: dict[str, Any] | None = None) -> OllamaResponse:
+    def chat(self, model: str, system: str, user: str, seed: int = 2027, max_tokens: int = 1200, keep_alive: str = "20m", response_schema: dict[str, Any] | None = None, num_ctx: int | None = None) -> OllamaResponse:
+        options = {"temperature": 0, "seed": seed, "num_predict": max_tokens}
+        if num_ctx is not None:
+            if num_ctx <= 0:
+                raise ValueError("num_ctx must be positive")
+            options["num_ctx"] = num_ctx
         payload = {
             "model": model, "stream": False, "format": response_schema or REVIEW_RESPONSE_SCHEMA, "keep_alive": keep_alive,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "options": {"temperature": 0, "seed": seed, "num_predict": max_tokens},
+            "options": options,
         }
         response = self._request("/api/chat", payload)
         content = response.get("message", {}).get("content")

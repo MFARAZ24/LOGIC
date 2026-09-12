@@ -16,18 +16,20 @@ from aeroecad.impact_load_scaling import (
     run_load_scaling_predictions,
     score_load_scaling_predictions,
 )
-from aeroecad.ollama import OllamaResponse
+from aeroecad.ollama import OllamaClient, OllamaResponse
 
 
 class GroundedLoadClient:
     def __init__(self) -> None:
         self.calls = 0
+        self.contexts: list[int | None] = []
 
     def ensure_models(self, requested: list[str]) -> list[str]:
         return requested
 
-    def chat(self, model: str, system: str, user: str, **_: object) -> OllamaResponse:
+    def chat(self, model: str, system: str, user: str, **kwargs: object) -> OllamaResponse:
         self.calls += 1
+        self.contexts.append(kwargs.get("num_ctx") if isinstance(kwargs.get("num_ctx"), int) else None)
         payload = json.loads(user)
         request = payload["engineering_change_request"]
         selected = []
@@ -81,6 +83,7 @@ def test_load_prediction_runs_without_oracle_resumes_and_scores_offline(tmp_path
         model="llama3.1:8b", package_dir=package, output_dir=predictions, client=client
     )
     assert client.calls == 4 and manifest["llm_call_count"] == 4
+    assert client.contexts == [8192] * 4 and manifest["num_ctx"] == 8192
     assert manifest["oracle_file_read"] is False and manifest["metrics_generated"] is False
     assert set(path.name for path in predictions.iterdir()) == {PREDICTION_FILE, PREDICTION_MANIFEST}
     run_load_scaling_predictions(model="llama3.1:8b", package_dir=package, output_dir=predictions, client=client)
@@ -93,6 +96,30 @@ def test_load_prediction_runs_without_oracle_resumes_and_scores_offline(tmp_path
     score_manifest = json.loads((scores / "evaluation_manifest.json").read_text(encoding="utf-8"))
     assert score_manifest["oracle_loaded_only_by_scoring_command"] is True
     assert score_manifest["prediction_file_unchanged_during_scoring"] is True
+    assert score_manifest["num_ctx"] == 8192
+
+
+def test_load_context_is_provenance_bound(tmp_path: Path) -> None:
+    package, _ = _prepare(tmp_path)
+    predictions = tmp_path / "predictions"
+    run_load_scaling_predictions(package_dir=package, output_dir=predictions, num_ctx=8192, client=GroundedLoadClient())
+    with pytest.raises(ValueError, match="provenance mismatch"):
+        run_load_scaling_predictions(package_dir=package, output_dir=predictions, num_ctx=4096, client=GroundedLoadClient())
+
+
+def test_ollama_client_sends_explicit_context() -> None:
+    class CapturingClient(OllamaClient):
+        def __init__(self) -> None:
+            self.payload: dict[str, object] | None = None
+
+        def _request(self, path: str, payload: dict[str, object] | None = None) -> dict[str, object]:
+            self.payload = payload
+            return {"message": {"content": "{}"}}
+
+    client = CapturingClient()
+    client.chat("model", "system", "user", num_ctx=8192)
+    assert client.payload is not None
+    assert client.payload["options"]["num_ctx"] == 8192  # type: ignore[index]
 
 
 def test_load_scaling_rejects_tampered_inputs_and_predictions(tmp_path: Path) -> None:

@@ -251,6 +251,7 @@ def _parser() -> argparse.ArgumentParser:
     load_predict.add_argument("--timeout", type=float, default=900.0)
     load_predict.add_argument("--seed", type=int, default=2007)
     load_predict.add_argument("--max-tokens", type=int, default=300)
+    load_predict.add_argument("--num-ctx", type=int, default=8192)
     load_score = subparsers.add_parser("impact-intent-load-score", help="Score frozen candidate-load predictions offline")
     load_score.add_argument("--package-dir", type=Path, default=LOAD_SCALING_PACKAGE)
     load_score.add_argument("--prediction-dir", type=Path, default=LOAD_SCALING_PREDICTIONS)
@@ -447,11 +448,12 @@ def main() -> None:
     if args.command == "impact-intent-load-predict":
         manifest = run_load_scaling_predictions(
             args.model, args.package_dir, args.output_dir, args.base_url,
-            args.timeout, args.seed, args.max_tokens,
+            args.timeout, args.seed, args.max_tokens, args.num_ctx,
         )
         print(json.dumps({
             "status": "complete", "scenario_count": manifest["scenario_count"],
             "model": manifest["model"], "mode": manifest["mode"],
+            "num_ctx": manifest["num_ctx"],
             "predictions": str(args.output_dir), "oracle_file_read": False,
             "metrics_generated": False,
         }, indent=2))
