@@ -54,6 +54,10 @@ from .impact_scalability import DEFAULT_FIXED_CANDIDATE_COUNT as SCALABILITY_FIX
 from .impact_scalability import DEFAULT_FIXED_DESIGN_SIZE as SCALABILITY_FIXED_DESIGN_SIZE
 from .impact_scalability import DEFAULT_OUTPUT as SCALABILITY_OUTPUT
 from .impact_scalability import run_scalability_benchmark
+from .impact_semantic_gate import DEFAULT_PACKAGE as GATE_PACKAGE
+from .impact_semantic_gate import DEFAULT_PREDICTIONS as GATE_PREDICTIONS
+from .impact_semantic_gate import DEFAULT_SCORES as GATE_SCORES
+from .impact_semantic_gate import prepare_gate_package, run_gate_predictions, score_gate_predictions
 from .impact_topology_disambiguation import DEFAULT_PACKAGE as TOPOLOGY_PACKAGE
 from .impact_topology_disambiguation import DEFAULT_PREDICTIONS as TOPOLOGY_PREDICTIONS
 from .impact_topology_disambiguation import DEFAULT_SCORES as TOPOLOGY_SCORES
@@ -280,6 +284,24 @@ def _parser() -> argparse.ArgumentParser:
     topology_score.add_argument("--package-dir", type=Path, default=TOPOLOGY_PACKAGE)
     topology_score.add_argument("--prediction-dir", type=Path, default=TOPOLOGY_PREDICTIONS)
     topology_score.add_argument("--output-dir", type=Path, default=TOPOLOGY_SCORES)
+    gate_prepare = subparsers.add_parser("impact-intent-gate-prepare", help="Freeze the oracle-separated semantic-gate benchmark")
+    gate_prepare.add_argument("--package-dir", type=Path, default=GATE_PACKAGE)
+    gate_prepare.add_argument("--cases-per-type", type=int, default=5)
+    gate_prepare.add_argument("--max-depth", type=int, default=3)
+    gate_prepare.add_argument("--seed", type=int, default=2309)
+    gate_predict = subparsers.add_parser("impact-intent-gate-predict", help="Run resumable oracle-free semantic-gate inference")
+    gate_predict.add_argument("--model", default="qwen2.5:7b")
+    gate_predict.add_argument("--package-dir", type=Path, default=GATE_PACKAGE)
+    gate_predict.add_argument("--output-dir", type=Path, default=GATE_PREDICTIONS)
+    gate_predict.add_argument("--base-url", default="http://localhost:11434")
+    gate_predict.add_argument("--timeout", type=float, default=900.0)
+    gate_predict.add_argument("--seed", type=int, default=2309)
+    gate_predict.add_argument("--max-tokens", type=int, default=300)
+    gate_predict.add_argument("--num-ctx", type=int, default=8192)
+    gate_score = subparsers.add_parser("impact-intent-gate-score", help="Score frozen semantic-gate predictions offline")
+    gate_score.add_argument("--package-dir", type=Path, default=GATE_PACKAGE)
+    gate_score.add_argument("--prediction-dir", type=Path, default=GATE_PREDICTIONS)
+    gate_score.add_argument("--output-dir", type=Path, default=GATE_SCORES)
     return parser
 
 
@@ -520,6 +542,18 @@ def main() -> None:
             "mode": metrics["mode"], "results": str(args.output_dir),
             "scoring": "offline_oracle_only",
         }, indent=2))
+        return
+    if args.command == "impact-intent-gate-prepare":
+        manifest = prepare_gate_package(args.package_dir, args.cases_per_type, args.seed, args.max_depth)
+        print(json.dumps({"status": "frozen", "package_id": manifest["package_id"], "scenario_count": manifest["scenario_count"], "gate_spec_sha256": manifest["gate_spec_sha256"], "package": str(args.package_dir), "llm_calls": 0, "oracle_fields_present_in_model_inputs": False}, indent=2))
+        return
+    if args.command == "impact-intent-gate-predict":
+        manifest = run_gate_predictions(args.model, args.package_dir, args.output_dir, args.base_url, args.timeout, args.seed, args.max_tokens, args.num_ctx)
+        print(json.dumps({"status": "complete", "scenario_count": manifest["scenario_count"], "model": manifest["model"], "gate_spec_sha256": manifest["gate_spec_sha256"], "num_ctx": manifest["num_ctx"], "predictions": str(args.output_dir), "oracle_file_read": False, "metrics_generated": False}, indent=2))
+        return
+    if args.command == "impact-intent-gate-score":
+        metrics = score_gate_predictions(args.package_dir, args.prediction_dir, args.output_dir)
+        print(json.dumps({"status": "complete", "scenario_count": metrics["scenario_count"], "model": metrics["model"], "results": str(args.output_dir), "scoring": "offline_oracle_only"}, indent=2))
         return
     if args.command == "llm-experiment":
         if not args.benchmark.exists():
