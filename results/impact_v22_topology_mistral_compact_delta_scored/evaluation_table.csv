@@ -1,0 +1,7 @@
+intent_case_type,scenarios,candidate_precision,candidate_recall,candidate_f1,candidate_exact_accuracy,root_precision,root_recall,root_f1,root_exact_accuracy,impact_precision,impact_recall,impact_f1,impact_exact_accuracy,path_precision,path_recall,path_f1,path_exact_accuracy,action_accuracy,rejected_output_rate,false_positive_scenario_rate,distractor_rejection_rate,unwarranted_report_rate,median_prompt_tokens,median_output_tokens,median_llm_wall_seconds,median_graph_pipeline_seconds
+ambiguous_shared_delta,4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1164.5,154.0,48.870768,0.001189
+equipment_reference,4,0.333333,1.0,0.5,0.25,0.333333,1.0,0.5,0.25,0.333333,1.0,0.5,0.25,0.333333,1.0,0.5,0.25,1.0,0.0,0.75,0.333333,,1180.0,136.5,46.434841,0.001093
+functional_reference,4,0.25,1.0,0.4,0.0,0.25,1.0,0.4,0.0,0.25,1.0,0.4,0.0,0.25,1.0,0.4,0.0,1.0,0.0,1.0,0.0,,1175.5,147.0,48.464363,0.001143
+multi_branch,4,0.5,1.0,0.666667,0.0,0.5,1.0,0.666667,0.0,0.5,1.0,0.666667,0.0,0.5,1.0,0.666667,0.0,1.0,0.0,1.0,0.0,,1179.0,147.0,47.703561,0.001115
+unmatched_reference,4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1176.0,161.0,50.641475,0.001022
+wire_explicit,4,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,,1184.0,86.0,40.055039,0.001104

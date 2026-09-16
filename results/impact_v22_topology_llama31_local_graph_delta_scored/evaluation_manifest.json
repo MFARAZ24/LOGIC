@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-TOPOLOGY-DISAMBIGUATION-1.0-LLAMA3_1_8B_LOCAL_GRAPH_DELTA_TOPOLOGY-SCORE-2.2",
+  "pipeline_version": "2.2.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-TOPOLOGY-DISAMBIGUATION-1.0",
+  "representation": "local_graph_delta",
+  "num_ctx": 8192,
+  "model_input_sha256": "20e6ea6ff17c1f8700a9c601a02fdf0a96dbad326d19823547e52cc1942c88e8",
+  "oracle_free_design_sha256": "6b8149d7c1cb363fbd78e823874ffe0aebc898c39926ff02ddbfc7f7e8b16df9",
+  "oracle_sha256": "026dd25bd1ca4a6d321170f950df7e1d54c98339aed7ca82b4bf1de76ade5529",
+  "prediction_sha256": "ed83029c26661f82679bf901c0ce42025d38352040786db03cfe76304e59d6b0",
+  "prediction_file_unchanged_during_scoring": true,
+  "inference_and_scoring_processes_separate": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "metric_generation": "deterministic_offline",
+  "posthoc_tuning_allowed": false,
+  "production_modifications_allowed": false
+}

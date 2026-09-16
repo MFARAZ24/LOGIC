@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-TOPOLOGY-DISAMBIGUATION-1.0-MISTRAL_7B_COMPACT_DELTA_TOPOLOGY-SCORE-2.2",
+  "pipeline_version": "2.2.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-TOPOLOGY-DISAMBIGUATION-1.0",
+  "representation": "compact_delta",
+  "num_ctx": 8192,
+  "model_input_sha256": "5b694ad20d705da32e5ffe60abcf1b6228af027410cb0b250b5911da8fc580b5",
+  "oracle_free_design_sha256": "6b8149d7c1cb363fbd78e823874ffe0aebc898c39926ff02ddbfc7f7e8b16df9",
+  "oracle_sha256": "026dd25bd1ca4a6d321170f950df7e1d54c98339aed7ca82b4bf1de76ade5529",
+  "prediction_sha256": "04cc36893ccc148d7ea00cf7a7f5968986bcaeaa8187bf6a0d6a366c0de39221",
+  "prediction_file_unchanged_during_scoring": true,
+  "inference_and_scoring_processes_separate": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "metric_generation": "deterministic_offline",
+  "posthoc_tuning_allowed": false,
+  "production_modifications_allowed": false
+}
