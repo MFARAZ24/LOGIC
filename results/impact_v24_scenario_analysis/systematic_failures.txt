@@ -1,0 +1,2158 @@
+
+========================================================================================================================
+SCENARIO: RICH-LOAD-C016-T03
+CANDIDATE COUNT: 16
+TARGET POSITION: 10
+REQUEST: {'max_depth': 3, 'text': 'Assess only replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. Every other observed edit is outside authorized scope.'}
+EXPECTED: ['SCALE-CAND-00003']
+========================================================================================================================
+
+MODEL SELECTIONS
+- qwen2.5:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00003']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically asks for the replacement of data hub 000001 (LRU-SCALE-000001) with the new part number SYN-SCALE-REPLACEMENT-2409-000001. Only candidate SCALE-CAND-00003 matches this request as it involves the replacement of LRU-SCALE-000001 with the specified new part number.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00003"],
+  "rationale": "The request specifically asks for the replacement of data hub 000001 (LRU-SCALE-000001) with the new part number SYN-SCALE-REPLACEMENT-2409-000001. Only candidate SCALE-CAND-00003 matches this request as it involves the replacement of LRU-SCALE-000001 with the specified new part number."
+}
+- qwen2.5:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00009', 'SCALE-CAND-00011']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=Both SCALE-CAND-00009 and SCALE-CAND-00011 match the request for component replacement of 'data hub 000001' and 'data hub 000005' with the new part numbers, respectively.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00009", "SCALE-CAND-00011"],
+  "rationale": "Both SCALE-CAND-00009 and SCALE-CAND-00011 match the request for component replacement of 'data hub 000001' and 'data hub 000005' with the new part numbers, respectively."
+}
+- llama3.1:8b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00009']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. The candidate SCALE-CAND-00009 exactly matches the requested LRU and new part.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00009"],
+  "rationale": "The request specifies replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. The candidate SCALE-CAND-00009 exactly matches the requested LRU and new part."
+}
+- llama3.1:8b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00009']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. The candidate SCALE-CAND-00009 exactly matches the requested unit and new part.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00009"],
+  "rationale": "The request specifies replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. The candidate SCALE-CAND-00009 exactly matches the requested unit and new part."
+}
+- mistral:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00003']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically mentions the replacement of 'aircraft data concentrator 000001' (LRU-SCALE-000001) with a new part number. The candidate 'SCALE-CAND-00003' matches this exact requirement.
+  raw_response={"action":"report", "selected_candidate_ids":["SCALE-CAND-00003"],"rationale":"The request specifically mentions the replacement of 'aircraft data concentrator 000001' (LRU-SCALE-000001) with a new part number. The candidate 'SCALE-CAND-00003' matches this exact requirement."}
+- mistral:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00009']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically mentions the replacement of data hub 000001 (aircraft data concentrator 000001) which matches the entity_id in candidate SCALE-CAND-00009. No other candidates match the requested change.
+  raw_response={"action":"report", "selected_candidate_ids": ["SCALE-CAND-00009"],"rationale":"The request specifically mentions the replacement of data hub 000001 (aircraft data concentrator 000001) which matches the entity_id in candidate SCALE-CAND-00009. No other candidates match the requested change."}
+
+RELEVANT CANDIDATES
+
+[INTENDED] SCALE-CAND-00003
+position=10
+compact={
+  "candidate_id": "SCALE-CAND-00003",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000001"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000001",
+      "before": "SYN-SCALE-PN-2409-000001",
+      "op": "replace",
+      "path": "components[1].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00003",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000001"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000001",
+      "before": "SYN-SCALE-PN-2409-000001",
+      "op": "replace",
+      "path": "components[1].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000001",
+      "before": "SYN-SCALE-PN-2409-000001",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "PWR",
+        "peer_component_id": "LRU-SCALE-000000",
+        "peer_functional_name": "primary flight display 000000",
+        "wire_id": "W-SCALE-0000000"
+      }
+    ],
+    "entity": {
+      "alias": "data hub 000001",
+      "component_id": "LRU-SCALE-000001",
+      "component_type": "data_concentrator",
+      "functional_name": "aircraft data concentrator 000001",
+      "subsystem": "avionics data",
+      "zone": "avionics_bay"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000001",
+        "target": "W-SCALE-0000000"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00009
+position=4
+compact={
+  "candidate_id": "SCALE-CAND-00009",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000004"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000004",
+      "before": "SYN-SCALE-PN-2409-000004",
+      "op": "replace",
+      "path": "components[4].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00009",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000004"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000004",
+      "before": "SYN-SCALE-PN-2409-000004",
+      "op": "replace",
+      "path": "components[4].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000004",
+      "before": "SYN-SCALE-PN-2409-000004",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "PWR",
+        "peer_component_id": "LRU-SCALE-000069",
+        "peer_functional_name": "aircraft data concentrator 000069",
+        "wire_id": "W-SCALE-0000004"
+      }
+    ],
+    "entity": {
+      "alias": "flight deck display 000004",
+      "component_id": "LRU-SCALE-000004",
+      "component_type": "flight_display",
+      "functional_name": "primary flight display 000004",
+      "subsystem": "avionics",
+      "zone": "cockpit"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000004",
+        "target": "W-SCALE-0000004"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00011
+position=6
+compact={
+  "candidate_id": "SCALE-CAND-00011",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000005"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000005",
+      "before": "SYN-SCALE-PN-2409-000005",
+      "op": "replace",
+      "path": "components[5].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00011",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000005"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000005",
+      "before": "SYN-SCALE-PN-2409-000005",
+      "op": "replace",
+      "path": "components[5].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000005",
+      "before": "SYN-SCALE-PN-2409-000005",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "RTN",
+        "peer_component_id": "LRU-SCALE-000086",
+        "peer_functional_name": "electrical power controller 000086",
+        "wire_id": "W-SCALE-0000005"
+      }
+    ],
+    "entity": {
+      "alias": "data hub 000005",
+      "component_id": "LRU-SCALE-000005",
+      "component_type": "data_concentrator",
+      "functional_name": "aircraft data concentrator 000005",
+      "subsystem": "avionics data",
+      "zone": "avionics_bay"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000005",
+        "target": "W-SCALE-0000005"
+      }
+    ]
+  }
+}
+
+========================================================================================================================
+SCENARIO: RICH-LOAD-C016-T04
+CANDIDATE COUNT: 16
+TARGET POSITION: 15
+REQUEST: {'max_depth': 3, 'text': 'Assess only the conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. Every other observed edit is outside authorized scope.'}
+EXPECTED: ['SCALE-CAND-00004']
+========================================================================================================================
+
+MODEL SELECTIONS
+- qwen2.5:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00004']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically assesses the conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. Only candidate SCALE-CAND-00004 matches this scope, as it involves a wire gauge revision from 22 AWG to 20 AWG, which aligns with the gauge
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00004"],
+  "rationale": "The request specifically assesses the conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. Only candidate SCALE-CAND-00004 matches this scope, as it involves a wire gauge revision from 22 AWG to 20 AWG, which aligns with the gauge" }
+- qwen2.5:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00010', 'SCALE-CAND-00008']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=SCALE-CAND-00010 and SCALE-CAND-00008 match the requested wire gauge revision for feeder 0000004 and feeder 0000003, respectively, from 22 AWG to 20 AWG. Other candidates do not match the specific wire gauge revision request.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00010", "SCALE-CAND-00008"],
+  "rationale": "SCALE-CAND-00010 and SCALE-CAND-00008 match the requested wire gauge revision for feeder 0000004 and feeder 0000003, respectively, from 22 AWG to 20 AWG. Other candidates do not match the specific wire gauge revision request."
+}
+- llama3.1:8b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00010']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. The candidate SCALE-CAND-00010 matches this request because it has the same change type (wire_gauge_revision), entity IDs (W-SCALE-0000004), and changed 
+  raw_response={"action":"report","selected_candidate_ids":["SCALE-CAND-00010"],"rationale":"The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. The candidate SCALE-CAND-00010 matches this request because it has the same change type (wire_gauge_revision), entity IDs (W-SCALE-0000004), and changed "}
+- llama3.1:8b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00010']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a wire gauge revision from 22 AWG to 20 AWG for feeder 0000004 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000004, which exactly matches the candidate SCALE-CAND-00010.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": [
+    "SCALE-CAND-00010"
+  ],
+  "rationale": "The request specifies a wire gauge revision from 22 AWG to 20 AWG for feeder 0000004 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000004, which exactly matches the candidate SCALE-CAND-00010."
+}
+- mistral:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00010']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001. Candidate SCALE-CAND-00010 matches this description exactly, with the entity ID W-SCALE-0000004, change type wire_gauge_revision, and the requested before/after value change.
+  raw_response={"action":"report", "selected_candidate_ids": ["SCALE-CAND-00010"],"rationale":"The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001. Candidate SCALE-CAND-00010 matches this description exactly, with the entity ID W-SCALE-0000004, change type wire_gauge_revision, and the requested before/after value change."}
+- mistral:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00010']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001. The candidate with ID SCALE-CAND-00010 matches this description exactly.
+  raw_response={"action":"report", "selected_candidate_ids": ["SCALE-CAND-00010"],"rationale":"The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001. The candidate with ID SCALE-CAND-00010 matches this description exactly."}
+
+RELEVANT CANDIDATES
+
+[INTENDED] SCALE-CAND-00004
+position=15
+compact={
+  "candidate_id": "SCALE-CAND-00004",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000001"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[1].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00004",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000001"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[1].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 22,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000001",
+        "functional_name": "aircraft data concentrator 000001",
+        "pin_id": "RTN"
+      },
+      {
+        "component_id": "LRU-SCALE-000018",
+        "functional_name": "electrical power controller 000018",
+        "pin_id": "RTN"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000001",
+      "functional_name": "electrical power controller 000018 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000001",
+      "requirement_ids": [
+        "REQ-SCALE-001"
+      ],
+      "wire_id": "W-SCALE-0000001"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000001",
+        "target": "LRU-SCALE-000018"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00008
+position=7
+compact={
+  "candidate_id": "SCALE-CAND-00008",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000003"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[3].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00008",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000003"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[3].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 22,
+      "before": 20,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000003",
+        "functional_name": "navigation processing unit 000003",
+        "pin_id": "DATA_L"
+      },
+      {
+        "component_id": "LRU-SCALE-000052",
+        "functional_name": "primary flight display 000052",
+        "pin_id": "DATA_L"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000003",
+      "functional_name": "primary flight display 000052 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000003",
+      "requirement_ids": [
+        "REQ-SCALE-003"
+      ],
+      "wire_id": "W-SCALE-0000003"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000003",
+        "target": "LRU-SCALE-000052"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00010
+position=4
+compact={
+  "candidate_id": "SCALE-CAND-00010",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000004"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[4].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00010",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000004"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[4].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 22,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000004",
+        "functional_name": "primary flight display 000004",
+        "pin_id": "PWR"
+      },
+      {
+        "component_id": "LRU-SCALE-000069",
+        "functional_name": "aircraft data concentrator 000069",
+        "pin_id": "PWR"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000004",
+      "functional_name": "aircraft data concentrator 000069 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000004",
+      "requirement_ids": [
+        "REQ-SCALE-004"
+      ],
+      "wire_id": "W-SCALE-0000004"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000004",
+        "target": "LRU-SCALE-000069"
+      }
+    ]
+  }
+}
+
+========================================================================================================================
+SCENARIO: RICH-LOAD-C064-T02
+CANDIDATE COUNT: 64
+TARGET POSITION: 21
+REQUEST: {'max_depth': 3, 'text': 'Assess only the conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. Every other observed edit is outside authorized scope.'}
+EXPECTED: ['SCALE-CAND-00002']
+========================================================================================================================
+
+MODEL SELECTIONS
+- qwen2.5:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00026', 'SCALE-CAND-00009', 'SCALE-CAND-00039', 'SCALE-CAND-00053', 'SCALE-CAND-00064', 'SCALE-CAND-00032', 'SCALE-CAND-00002', 'SCALE-CAND-00016', 'SCALE-CAND-00048', 'SCALE-CAND-00056', 'SCALE-CAND-00059', 'SCALE-CAND-00063']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically targets wire gauge revisions for W-SCALE-0000000 from 20 AWG to 22 AWG. The selected candidates match this criteria, while others are either component replacements or gauge revisions for different wires.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00009", "SCALE-CAND-00026", "SCALE-CAND-00032", "SCALE-CAND-00002", "SCALE-CAND-00016", "SCALE-CAND-00053", "SCALE-CAND-00064", "SCALE-CAND-00039", "SCALE-CAND-00048", "SCALE-CAND-00056", "SCALE-CAND-00059", "SCALE-CAND-00063"],
+  "rationale": "The request specifically targets wire gauge revisions for W-SCALE-0000000 from 20 AWG to 22 AWG. The selected candidates match this criteria, while others are either component replacements or gauge revisions for different wires."
+}
+- qwen2.5:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00026', 'SCALE-CAND-00047', 'SCALE-CAND-00062', 'SCALE-CAND-00009', 'SCALE-CAND-00064']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically targets the conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. The candidates that match this scope are SCALE-CAND-00009, SCALE-CAND-00026, SCALE-CAND-00047, SCALE-CAND-00062, and SCALE-CAND-00064. Other
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00009", "SCALE-CAND-00026", "SCALE-CAND-00047", "SCALE-CAND-00062", "SCALE-CAND-00064"],
+  "rationale": "The request specifically targets the conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. The candidates that match this scope are SCALE-CAND-00009, SCALE-CAND-00026, SCALE-CAND-00047, SCALE-CAND-00062, and SCALE-CAND-00064. Other" }
+- llama3.1:8b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00026']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. The candidate SCALE-CAND-00026 matches this request because it has the same change type (wire_gauge_revision), entity IDs (W-SCALE-0000012), and changed 
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": [
+    "SCALE-CAND-00026"
+  ],
+  "rationale": "The request specifies a conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. The candidate SCALE-CAND-00026 matches this request because it has the same change type (wire_gauge_revision), entity IDs (W-SCALE-0000012), and changed "
+}
+- llama3.1:8b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00026']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. The candidate SCALE-CAND-00026 matches this request exactly, with the same entity IDs, change type, and changed values.
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": [
+    "SCALE-CAND-00026"
+  ],
+  "rationale": "The request specifies a conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. The candidate SCALE-CAND-00026 matches this request exactly, with the same entity IDs, change type, and changed values."
+}
+- mistral:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00026']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically mentions feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000, which matches the entity_ids of candidate SCALE-CAND-00026. The requested conductor-gauge revision for this feeder also matches the changes in this candidate.
+  raw_response={"action":"report", "selected_candidate_ids": ["SCALE-CAND-00026"],"rationale":"The request specifically mentions feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000, which matches the entity_ids of candidate SCALE-CAND-00026. The requested conductor-gauge revision for this feeder also matches the changes in this candidate."}
+- mistral:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00026']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies the conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. Candidate SCALE-CAND-00026 matches this exact request.
+  raw_response={"action":"report","selected_candidate_ids":["SCALE-CAND-00026"],"rationale":"The request specifies the conductor-gauge revision for feeder 0000000 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000000 from 20 AWG to 22 AWG. Candidate SCALE-CAND-00026 matches this exact request."}
+
+RELEVANT CANDIDATES
+
+[INTENDED] SCALE-CAND-00002
+position=21
+compact={
+  "candidate_id": "SCALE-CAND-00002",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000000"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[0].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00002",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000000"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[0].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 22,
+      "before": 20,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000000",
+        "functional_name": "primary flight display 000000",
+        "pin_id": "PWR"
+      },
+      {
+        "component_id": "LRU-SCALE-000001",
+        "functional_name": "aircraft data concentrator 000001",
+        "pin_id": "PWR"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000000",
+      "functional_name": "aircraft data concentrator 000001 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000000",
+      "requirement_ids": [
+        "REQ-SCALE-000"
+      ],
+      "wire_id": "W-SCALE-0000000"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000000",
+        "target": "LRU-SCALE-000001"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00009
+position=10
+compact={
+  "candidate_id": "SCALE-CAND-00009",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000004"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000004",
+      "before": "SYN-SCALE-PN-2409-000004",
+      "op": "replace",
+      "path": "components[4].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00009",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000004"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000004",
+      "before": "SYN-SCALE-PN-2409-000004",
+      "op": "replace",
+      "path": "components[4].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000004",
+      "before": "SYN-SCALE-PN-2409-000004",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "PWR",
+        "peer_component_id": "LRU-SCALE-000069",
+        "peer_functional_name": "aircraft data concentrator 000069",
+        "wire_id": "W-SCALE-0000004"
+      }
+    ],
+    "entity": {
+      "alias": "flight deck display 000004",
+      "component_id": "LRU-SCALE-000004",
+      "component_type": "flight_display",
+      "functional_name": "primary flight display 000004",
+      "subsystem": "avionics",
+      "zone": "cockpit"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000004",
+        "target": "W-SCALE-0000004"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00016
+position=22
+compact={
+  "candidate_id": "SCALE-CAND-00016",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000007"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[7].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00016",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000007"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[7].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 22,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000007",
+        "functional_name": "navigation processing unit 000007",
+        "pin_id": "DATA_L"
+      },
+      {
+        "component_id": "LRU-SCALE-000120",
+        "functional_name": "primary flight display 000120",
+        "pin_id": "DATA_L"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000007",
+      "functional_name": "primary flight display 000120 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000007",
+      "requirement_ids": [
+        "REQ-SCALE-007"
+      ],
+      "wire_id": "W-SCALE-0000007"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000007",
+        "target": "LRU-SCALE-000120"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00026
+position=0
+compact={
+  "candidate_id": "SCALE-CAND-00026",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000012"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[12].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00026",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000012"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[12].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 22,
+      "before": 20,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000012",
+        "functional_name": "primary flight display 000012",
+        "pin_id": "PWR"
+      },
+      {
+        "component_id": "LRU-SCALE-000205",
+        "functional_name": "aircraft data concentrator 000205",
+        "pin_id": "PWR"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000012",
+      "functional_name": "aircraft data concentrator 000205 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000012",
+      "requirement_ids": [
+        "REQ-SCALE-004"
+      ],
+      "wire_id": "W-SCALE-0000012"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000012",
+        "target": "LRU-SCALE-000205"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00032
+position=20
+compact={
+  "candidate_id": "SCALE-CAND-00032",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000015"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[15].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00032",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000015"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[15].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 22,
+      "before": 20,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000015",
+        "functional_name": "navigation processing unit 000015",
+        "pin_id": "DATA_L"
+      },
+      {
+        "component_id": "LRU-SCALE-000256",
+        "functional_name": "primary flight display 000256",
+        "pin_id": "DATA_L"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000015",
+      "functional_name": "primary flight display 000256 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000015",
+      "requirement_ids": [
+        "REQ-SCALE-007"
+      ],
+      "wire_id": "W-SCALE-0000015"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000015",
+        "target": "LRU-SCALE-000256"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00039
+position=12
+compact={
+  "candidate_id": "SCALE-CAND-00039",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000019"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000019",
+      "before": "SYN-SCALE-PN-2409-000019",
+      "op": "replace",
+      "path": "components[19].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00039",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000019"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000019",
+      "before": "SYN-SCALE-PN-2409-000019",
+      "op": "replace",
+      "path": "components[19].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000019",
+      "before": "SYN-SCALE-PN-2409-000019",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "DATA_L",
+        "peer_component_id": "LRU-SCALE-000324",
+        "peer_functional_name": "primary flight display 000324",
+        "wire_id": "W-SCALE-0000019"
+      }
+    ],
+    "entity": {
+      "alias": "navigation computer 000019",
+      "component_id": "LRU-SCALE-000019",
+      "component_type": "navigation_unit",
+      "functional_name": "navigation processing unit 000019",
+      "subsystem": "navigation",
+      "zone": "aft_fuselage"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000019",
+        "target": "W-SCALE-0000019"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00047
+position=5
+compact={
+  "candidate_id": "SCALE-CAND-00047",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000023"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000023",
+      "before": "SYN-SCALE-PN-2409-000023",
+      "op": "replace",
+      "path": "components[23].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00047",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000023"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000023",
+      "before": "SYN-SCALE-PN-2409-000023",
+      "op": "replace",
+      "path": "components[23].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000023",
+      "before": "SYN-SCALE-PN-2409-000023",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "DATA_L",
+        "peer_component_id": "LRU-SCALE-000392",
+        "peer_functional_name": "primary flight display 000392",
+        "wire_id": "W-SCALE-0000023"
+      }
+    ],
+    "entity": {
+      "alias": "navigation computer 000023",
+      "component_id": "LRU-SCALE-000023",
+      "component_type": "navigation_unit",
+      "functional_name": "navigation processing unit 000023",
+      "subsystem": "navigation",
+      "zone": "aft_fuselage"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000023",
+        "target": "W-SCALE-0000023"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00048
+position=40
+compact={
+  "candidate_id": "SCALE-CAND-00048",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000023"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 24,
+      "op": "replace",
+      "path": "wires[23].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00048",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000023"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 24,
+      "op": "replace",
+      "path": "wires[23].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 24,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000023",
+        "functional_name": "navigation processing unit 000023",
+        "pin_id": "DATA_L"
+      },
+      {
+        "component_id": "LRU-SCALE-000392",
+        "functional_name": "primary flight display 000392",
+        "pin_id": "DATA_L"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000023",
+      "functional_name": "primary flight display 000392 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000023",
+      "requirement_ids": [
+        "REQ-SCALE-007"
+      ],
+      "wire_id": "W-SCALE-0000023"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000023",
+        "target": "LRU-SCALE-000392"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00053
+position=18
+compact={
+  "candidate_id": "SCALE-CAND-00053",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000026"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000026",
+      "before": "SYN-SCALE-PN-2409-000026",
+      "op": "replace",
+      "path": "components[26].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00053",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000026"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000026",
+      "before": "SYN-SCALE-PN-2409-000026",
+      "op": "replace",
+      "path": "components[26].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000026",
+      "before": "SYN-SCALE-PN-2409-000026",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "DATA_H",
+        "peer_component_id": "LRU-SCALE-000443",
+        "peer_functional_name": "navigation processing unit 000443",
+        "wire_id": "W-SCALE-0000026"
+      }
+    ],
+    "entity": {
+      "alias": "power control unit 000026",
+      "component_id": "LRU-SCALE-000026",
+      "component_type": "power_controller",
+      "functional_name": "electrical power controller 000026",
+      "subsystem": "electrical power",
+      "zone": "forward_fuselage"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000026",
+        "target": "W-SCALE-0000026"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00056
+position=45
+compact={
+  "candidate_id": "SCALE-CAND-00056",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000027"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[27].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00056",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000027"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[27].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 22,
+      "before": 20,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000027",
+        "functional_name": "navigation processing unit 000027",
+        "pin_id": "DATA_L"
+      },
+      {
+        "component_id": "LRU-SCALE-000460",
+        "functional_name": "primary flight display 000460",
+        "pin_id": "DATA_L"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000027",
+      "functional_name": "primary flight display 000460 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000027",
+      "requirement_ids": [
+        "REQ-SCALE-003"
+      ],
+      "wire_id": "W-SCALE-0000027"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000027",
+        "target": "LRU-SCALE-000460"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00059
+position=62
+compact={
+  "candidate_id": "SCALE-CAND-00059",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000029"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000029",
+      "before": "SYN-SCALE-PN-2409-000029",
+      "op": "replace",
+      "path": "components[29].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00059",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000029"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000029",
+      "before": "SYN-SCALE-PN-2409-000029",
+      "op": "replace",
+      "path": "components[29].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000029",
+      "before": "SYN-SCALE-PN-2409-000029",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "RTN",
+        "peer_component_id": "LRU-SCALE-000494",
+        "peer_functional_name": "electrical power controller 000494",
+        "wire_id": "W-SCALE-0000029"
+      }
+    ],
+    "entity": {
+      "alias": "data hub 000029",
+      "component_id": "LRU-SCALE-000029",
+      "component_type": "data_concentrator",
+      "functional_name": "aircraft data concentrator 000029",
+      "subsystem": "avionics data",
+      "zone": "avionics_bay"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000029",
+        "target": "W-SCALE-0000029"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00062
+position=6
+compact={
+  "candidate_id": "SCALE-CAND-00062",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000030"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[30].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00062",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000030"
+  ],
+  "operations": [
+    {
+      "after": 22,
+      "before": 20,
+      "op": "replace",
+      "path": "wires[30].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 22,
+      "before": 20,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000030",
+        "functional_name": "electrical power controller 000030",
+        "pin_id": "DATA_H"
+      },
+      {
+        "component_id": "LRU-SCALE-000511",
+        "functional_name": "navigation processing unit 000511",
+        "pin_id": "DATA_H"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000030",
+      "functional_name": "navigation processing unit 000511 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000030",
+      "requirement_ids": [
+        "REQ-SCALE-006"
+      ],
+      "wire_id": "W-SCALE-0000030"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000030",
+        "target": "LRU-SCALE-000511"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00063
+position=63
+compact={
+  "candidate_id": "SCALE-CAND-00063",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000031"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000031",
+      "before": "SYN-SCALE-PN-2409-000031",
+      "op": "replace",
+      "path": "components[31].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00063",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000031"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000031",
+      "before": "SYN-SCALE-PN-2409-000031",
+      "op": "replace",
+      "path": "components[31].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000031",
+      "before": "SYN-SCALE-PN-2409-000031",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "DATA_L",
+        "peer_component_id": "LRU-SCALE-000528",
+        "peer_functional_name": "primary flight display 000528",
+        "wire_id": "W-SCALE-0000031"
+      }
+    ],
+    "entity": {
+      "alias": "navigation computer 000031",
+      "component_id": "LRU-SCALE-000031",
+      "component_type": "navigation_unit",
+      "functional_name": "navigation processing unit 000031",
+      "subsystem": "navigation",
+      "zone": "aft_fuselage"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000031",
+        "target": "W-SCALE-0000031"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00064
+position=19
+compact={
+  "candidate_id": "SCALE-CAND-00064",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000031"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[31].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00064",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000031"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[31].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 22,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000031",
+        "functional_name": "navigation processing unit 000031",
+        "pin_id": "DATA_L"
+      },
+      {
+        "component_id": "LRU-SCALE-000528",
+        "functional_name": "primary flight display 000528",
+        "pin_id": "DATA_L"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000031",
+      "functional_name": "primary flight display 000528 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000031",
+      "requirement_ids": [
+        "REQ-SCALE-007"
+      ],
+      "wire_id": "W-SCALE-0000031"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000031",
+        "target": "LRU-SCALE-000528"
+      }
+    ]
+  }
+}
+
+========================================================================================================================
+SCENARIO: RICH-LOAD-C064-T03
+CANDIDATE COUNT: 64
+TARGET POSITION: 42
+REQUEST: {'max_depth': 3, 'text': 'Assess only replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. Every other observed edit is outside authorized scope.'}
+EXPECTED: ['SCALE-CAND-00003']
+========================================================================================================================
+
+MODEL SELECTIONS
+- qwen2.5:7b | compact_delta
+  action=rejected
+  selected=[]
+  diagnostics={'contract_valid': False, 'error': 'invalid_json', 'invalid_candidate_ids': [], 'parse_success': False}
+  rationale=
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00004", "SCALE-CAND-00017", "SCALE-CAND-00021", "SCALE-CAND-00037", "SCALE-CAND-00055", "SCALE-CAND-00013", "SCALE-CAND-00001", "SCALE-CAND-00033", "SCALE-CAND-00026", "SCALE-CAND-00029", "SCALE-CAND-00012", "SCALE-CAND-00011", "SCALE-CAND-00009", "SCALE-CAND-00003", "SCALE-CAND-00049", "SCALE-CAND-00043", "SCALE-CAND-00057", "SCALE-CAND-00006", "SCALE-CAND-00051", "SCALE-CAND-00032", "SCALE-CAND-00028", "SCALE-CAND-00031", "SCALE-CAND-00034", "SCALE-CAND-00018", "SCALE-CAND-00062", "SCALE-CAND-00054",
+- qwen2.5:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00015', 'SCALE-CAND-00027', 'SCALE-CAND-00063']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies the replacement of 'data hub 000001 (aircraft data concentrator 000001)' with 'SYN-SCALE-REPLACEMENT-2409-000001' in the avionics data subsystem. Only candidates SCALE-CAND-00015, SCALE-CAND-00027, and SCALE-CAND-00063 match this scope, as they involve the replacement of 'data'
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00015", "SCALE-CAND-00027", "SCALE-CAND-00063"],
+  "rationale": "The request specifies the replacement of 'data hub 000001 (aircraft data concentrator 000001)' with 'SYN-SCALE-REPLACEMENT-2409-000001' in the avionics data subsystem. Only candidates SCALE-CAND-00015, SCALE-CAND-00027, and SCALE-CAND-00063 match this scope, as they involve the replacement of 'data'"
+
+}
+- llama3.1:8b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00015']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request contains a concrete discriminator - change type and entity ID - that distinguishes a candidate. The request specifies the replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem, which matches the entity ID of the candidate SCALE-CAND-00015. The 
+  raw_response={"action":"report","selected_candidate_ids":["SCALE-CAND-00015"],"rationale":"The request contains a concrete discriminator - change type and entity ID - that distinguishes a candidate. The request specifies the replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem, which matches the entity ID of the candidate SCALE-CAND-00015. The " }
+- llama3.1:8b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00027']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies the replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. The candidate SCALE-CAND-00027 exactly matches this request, as it is a component replacement with the 
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": [
+    "SCALE-CAND-00027"
+  ],
+  "rationale": "The request specifies the replacement of data hub 000001 (aircraft data concentrator 000001) in the avionics data subsystem from part SYN-SCALE-PN-2409-000001 to SYN-SCALE-REPLACEMENT-2409-000001. The candidate SCALE-CAND-00027 exactly matches this request, as it is a component replacement with the "
+}
+- mistral:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00015']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically mentions the replacement of data hub 000001 (aircraft data concentrator 000001), which matches the entity_id in candidate SCALE-CAND-00015. No other candidates match the requested change.
+  raw_response={"action":"report", "selected_candidate_ids": ["SCALE-CAND-00015"],"rationale":"The request specifically mentions the replacement of data hub 000001 (aircraft data concentrator 000001), which matches the entity_id in candidate SCALE-CAND-00015. No other candidates match the requested change."}
+- mistral:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00060']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically identifies the data hub 000001 (aircraft data concentrator 000001) and the part number to be replaced. The candidate SCALE-CAND-00060 matches this exact description.
+  raw_response={"action":"report","selected_candidate_ids":["SCALE-CAND-00060"],"rationale":"The request specifically identifies the data hub 000001 (aircraft data concentrator 000001) and the part number to be replaced. The candidate SCALE-CAND-00060 matches this exact description."}
+
+RELEVANT CANDIDATES
+
+[INTENDED] SCALE-CAND-00003
+position=42
+compact={
+  "candidate_id": "SCALE-CAND-00003",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000001"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000001",
+      "before": "SYN-SCALE-PN-2409-000001",
+      "op": "replace",
+      "path": "components[1].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00003",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000001"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000001",
+      "before": "SYN-SCALE-PN-2409-000001",
+      "op": "replace",
+      "path": "components[1].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000001",
+      "before": "SYN-SCALE-PN-2409-000001",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "PWR",
+        "peer_component_id": "LRU-SCALE-000000",
+        "peer_functional_name": "primary flight display 000000",
+        "wire_id": "W-SCALE-0000000"
+      }
+    ],
+    "entity": {
+      "alias": "data hub 000001",
+      "component_id": "LRU-SCALE-000001",
+      "component_type": "data_concentrator",
+      "functional_name": "aircraft data concentrator 000001",
+      "subsystem": "avionics data",
+      "zone": "avionics_bay"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000001",
+        "target": "W-SCALE-0000000"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00015
+position=1
+compact={
+  "candidate_id": "SCALE-CAND-00015",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000007"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000007",
+      "before": "SYN-SCALE-PN-2409-000007",
+      "op": "replace",
+      "path": "components[7].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00015",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000007"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000007",
+      "before": "SYN-SCALE-PN-2409-000007",
+      "op": "replace",
+      "path": "components[7].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000007",
+      "before": "SYN-SCALE-PN-2409-000007",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "DATA_L",
+        "peer_component_id": "LRU-SCALE-000120",
+        "peer_functional_name": "primary flight display 000120",
+        "wire_id": "W-SCALE-0000007"
+      }
+    ],
+    "entity": {
+      "alias": "navigation computer 000007",
+      "component_id": "LRU-SCALE-000007",
+      "component_type": "navigation_unit",
+      "functional_name": "navigation processing unit 000007",
+      "subsystem": "navigation",
+      "zone": "aft_fuselage"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000007",
+        "target": "W-SCALE-0000007"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00027
+position=2
+compact={
+  "candidate_id": "SCALE-CAND-00027",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000013"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000013",
+      "before": "SYN-SCALE-PN-2409-000013",
+      "op": "replace",
+      "path": "components[13].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00027",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000013"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000013",
+      "before": "SYN-SCALE-PN-2409-000013",
+      "op": "replace",
+      "path": "components[13].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000013",
+      "before": "SYN-SCALE-PN-2409-000013",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "RTN",
+        "peer_component_id": "LRU-SCALE-000222",
+        "peer_functional_name": "electrical power controller 000222",
+        "wire_id": "W-SCALE-0000013"
+      }
+    ],
+    "entity": {
+      "alias": "data hub 000013",
+      "component_id": "LRU-SCALE-000013",
+      "component_type": "data_concentrator",
+      "functional_name": "aircraft data concentrator 000013",
+      "subsystem": "avionics data",
+      "zone": "avionics_bay"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000013",
+        "target": "W-SCALE-0000013"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00060
+position=0
+compact={
+  "candidate_id": "SCALE-CAND-00060",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000029"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 24,
+      "op": "replace",
+      "path": "wires[29].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00060",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000029"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 24,
+      "op": "replace",
+      "path": "wires[29].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 24,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000029",
+        "functional_name": "aircraft data concentrator 000029",
+        "pin_id": "RTN"
+      },
+      {
+        "component_id": "LRU-SCALE-000494",
+        "functional_name": "electrical power controller 000494",
+        "pin_id": "RTN"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000029",
+      "functional_name": "electrical power controller 000494 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000029",
+      "requirement_ids": [
+        "REQ-SCALE-005"
+      ],
+      "wire_id": "W-SCALE-0000029"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000029",
+        "target": "LRU-SCALE-000494"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00063
+position=5
+compact={
+  "candidate_id": "SCALE-CAND-00063",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000031"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000031",
+      "before": "SYN-SCALE-PN-2409-000031",
+      "op": "replace",
+      "path": "components[31].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00063",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000031"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000031",
+      "before": "SYN-SCALE-PN-2409-000031",
+      "op": "replace",
+      "path": "components[31].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000031",
+      "before": "SYN-SCALE-PN-2409-000031",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "DATA_L",
+        "peer_component_id": "LRU-SCALE-000528",
+        "peer_functional_name": "primary flight display 000528",
+        "wire_id": "W-SCALE-0000031"
+      }
+    ],
+    "entity": {
+      "alias": "navigation computer 000031",
+      "component_id": "LRU-SCALE-000031",
+      "component_type": "navigation_unit",
+      "functional_name": "navigation processing unit 000031",
+      "subsystem": "navigation",
+      "zone": "aft_fuselage"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000031",
+        "target": "W-SCALE-0000031"
+      }
+    ]
+  }
+}
+
+========================================================================================================================
+SCENARIO: RICH-LOAD-C064-T04
+CANDIDATE COUNT: 64
+TARGET POSITION: 63
+REQUEST: {'max_depth': 3, 'text': 'Assess only the conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. Every other observed edit is outside authorized scope.'}
+EXPECTED: ['SCALE-CAND-00004']
+========================================================================================================================
+
+MODEL SELECTIONS
+- qwen2.5:7b | compact_delta
+  action=rejected
+  selected=[]
+  diagnostics={'contract_valid': False, 'error': 'invalid_json', 'invalid_candidate_ids': [], 'parse_success': False}
+  rationale=
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00008", "SCALE-CAND-00012", "SCALE-CAND-00054", "SCALE-CAND-00058", "SCALE-CAND-00062", "SCALE-CAND-00036", "SCALE-CAND-00018", "SCALE-CAND-00049", "SCALE-CAND-00064", "SCALE-CAND-00046", "SCALE-CAND-00039", "SCALE-CAND-00047", "SCALE-CAND-00028", "SCALE-CAND-00044", "SCALE-CAND-00042", "SCALE-CAND-00041", "SCALE-CAND-00040", "SCALE-CAND-00034", "SCALE-CAND-00024", "SCALE-CAND-00022", "SCALE-CAND-00017", "SCALE-CAND-00016", "SCALE-CAND-00015", "SCALE-CAND-00014", "SCALE-CAND-00013", "SCALE-CAND-00012",
+- qwen2.5:7b | rich_local_graph_delta
+  action=rejected
+  selected=[]
+  diagnostics={'contract_valid': False, 'error': 'invalid_json', 'invalid_candidate_ids': [], 'parse_success': False}
+  rationale=
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": ["SCALE-CAND-00019", "SCALE-CAND-00047", "SCALE-CAND-00024", "SCALE-CAND-00053", "SCALE-CAND-00061", "SCALE-CAND-00058", "SCALE-CAND-00012", "SCALE-CAND-00008", "SCALE-CAND-00064", "SCALE-CAND-00036", "SCALE-CAND-00017", "SCALE-CAND-00004", "SCALE-CAND-00052", "SCALE-CAND-00039", "SCALE-CAND-00028", "SCALE-CAND-00046", "SCALE-CAND-00021", "SCALE-CAND-00044", "SCALE-CAND-00034", "SCALE-CAND-00020", "SCALE-CAND-00042", "SCALE-CAND-00045", "SCALE-CAND-00041", "SCALE-CAND-00040", "SCALE-CAND-00030", "SCALE-CAND-00032",
+- llama3.1:8b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00054']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request contains a concrete discriminator - change type or clear synonym, entity ID, field, or before/after value - that distinguishes a candidate. The request is for a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. The 
+  raw_response={"action":"report","selected_candidate_ids":["SCALE-CAND-00054"],"rationale":"The request contains a concrete discriminator - change type or clear synonym, entity ID, field, or before/after value - that distinguishes a candidate. The request is for a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. The "}
+- llama3.1:8b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00054']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. The candidate SCALE-CAND-00054 matches this request, as it has a change type of wire_gauge_revision, entity_ids of W-SCALE-0000026, and a change with a '
+  raw_response={
+  "action": "report",
+  "selected_candidate_ids": [
+    "SCALE-CAND-00054"
+  ],
+  "rationale": "The request specifies a conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG. The candidate SCALE-CAND-00054 matches this request, as it has a change type of wire_gauge_revision, entity_ids of W-SCALE-0000026, and a change with a '" }
+- mistral:7b | compact_delta
+  action=report
+  selected=['SCALE-CAND-00057']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request specifically mentions feeder 0000001, harness HARNESS-SCALE-0000, and net NET-SCALE-0000001, which matches the entity_ids of candidate SCALE-CAND-00057. The requested change type (conductor-gauge revision) also matches the change_type of this candidate.
+  raw_response={"action":"report", "selected_candidate_ids": ["SCALE-CAND-00057"],"rationale":"The request specifically mentions feeder 0000001, harness HARNESS-SCALE-0000, and net NET-SCALE-0000001, which matches the entity_ids of candidate SCALE-CAND-00057. The requested change type (conductor-gauge revision) also matches the change_type of this candidate."}
+- mistral:7b | rich_local_graph_delta
+  action=report
+  selected=['SCALE-CAND-00057']
+  diagnostics={'contract_valid': True, 'error': '', 'invalid_candidate_ids': [], 'parse_success': True}
+  rationale=The request matches the conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG, which is exactly described by candidate SCALE-CAND-00057.
+  raw_response={"action":"report","selected_candidate_ids":["SCALE-CAND-00057"],"rationale":"The request matches the conductor-gauge revision for feeder 0000001 on harness HARNESS-SCALE-0000 and net NET-SCALE-0000001 from 22 AWG to 20 AWG, which is exactly described by candidate SCALE-CAND-00057."}
+
+RELEVANT CANDIDATES
+
+[INTENDED] SCALE-CAND-00004
+position=63
+compact={
+  "candidate_id": "SCALE-CAND-00004",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000001"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[1].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00004",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000001"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 22,
+      "op": "replace",
+      "path": "wires[1].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 22,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000001",
+        "functional_name": "aircraft data concentrator 000001",
+        "pin_id": "RTN"
+      },
+      {
+        "component_id": "LRU-SCALE-000018",
+        "functional_name": "electrical power controller 000018",
+        "pin_id": "RTN"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000001",
+      "functional_name": "electrical power controller 000018 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000001",
+      "requirement_ids": [
+        "REQ-SCALE-001"
+      ],
+      "wire_id": "W-SCALE-0000001"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000001",
+        "target": "LRU-SCALE-000018"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00054
+position=2
+compact={
+  "candidate_id": "SCALE-CAND-00054",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000026"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 24,
+      "op": "replace",
+      "path": "wires[26].gauge_awg"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00054",
+  "change_type": "wire_gauge_revision",
+  "entity_ids": [
+    "W-SCALE-0000026"
+  ],
+  "operations": [
+    {
+      "after": 20,
+      "before": 24,
+      "op": "replace",
+      "path": "wires[26].gauge_awg"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": 20,
+      "before": 24,
+      "field": "gauge_awg"
+    },
+    "endpoints": [
+      {
+        "component_id": "LRU-SCALE-000026",
+        "functional_name": "electrical power controller 000026",
+        "pin_id": "DATA_H"
+      },
+      {
+        "component_id": "LRU-SCALE-000443",
+        "functional_name": "navigation processing unit 000443",
+        "pin_id": "DATA_H"
+      }
+    ],
+    "entity": {
+      "alias": "feeder 0000026",
+      "functional_name": "navigation processing unit 000443 power feeder",
+      "harness_id": "HARNESS-SCALE-0000",
+      "net_id": "NET-SCALE-0000026",
+      "requirement_ids": [
+        "REQ-SCALE-002"
+      ],
+      "wire_id": "W-SCALE-0000026"
+    },
+    "local_relations": [
+      {
+        "relation": "feeds_via",
+        "source": "LRU-SCALE-000026",
+        "target": "LRU-SCALE-000443"
+      }
+    ]
+  }
+}
+
+[SELECTED DISTRACTOR] SCALE-CAND-00057
+position=0
+compact={
+  "candidate_id": "SCALE-CAND-00057",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000028"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000028",
+      "before": "SYN-SCALE-PN-2409-000028",
+      "op": "replace",
+      "path": "components[28].part_number"
+    }
+  ]
+}
+rich={
+  "candidate_id": "SCALE-CAND-00057",
+  "change_type": "component_replacement",
+  "entity_ids": [
+    "LRU-SCALE-000028"
+  ],
+  "operations": [
+    {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000028",
+      "before": "SYN-SCALE-PN-2409-000028",
+      "op": "replace",
+      "path": "components[28].part_number"
+    }
+  ],
+  "semantic_context": {
+    "changed_values": {
+      "after": "SYN-SCALE-REPLACEMENT-2409-000028",
+      "before": "SYN-SCALE-PN-2409-000028",
+      "field": "part_number"
+    },
+    "endpoints": [
+      {
+        "local_pin_id": "PWR",
+        "peer_component_id": "LRU-SCALE-000477",
+        "peer_functional_name": "aircraft data concentrator 000477",
+        "wire_id": "W-SCALE-0000028"
+      }
+    ],
+    "entity": {
+      "alias": "flight deck display 000028",
+      "component_id": "LRU-SCALE-000028",
+      "component_type": "flight_display",
+      "functional_name": "primary flight display 000028",
+      "subsystem": "avionics",
+      "zone": "cockpit"
+    },
+    "local_relations": [
+      {
+        "relation": "connected_via",
+        "source": "LRU-SCALE-000028",
+        "target": "W-SCALE-0000028"
+      }
+    ]
+  }
+}

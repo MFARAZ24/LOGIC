@@ -1,0 +1,14 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-RICH-CANDIDATE-LOAD-1.0-MISTRAL_7B_RICH_LOCAL_GRAPH_DELTA_CANDIDATE_LOAD-SCORE-2.4",
+  "pipeline_version": "2.4.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-RICH-CANDIDATE-LOAD-1.0",
+  "representation": "rich_local_graph_delta",
+  "input_sha256": "f27999d1f1c1d539ca2e61e5ff76121976ac9275cb7c9630232f585f2156d208",
+  "oracle_free_design_sha256": "a88d3d9aae244d413583445c477f24763582dffb649a7a953b6f4a5fcd6bedca",
+  "oracle_sha256": "0e8f0d4ae48cb92efdefb90b677e4f2e7cfc3d40435ea37714738d3960307395",
+  "prediction_sha256": "3d7f44bf4fc1e3b7c6f31bc82dc3cc81e1f8eba28e7558b1685d3635eed47730",
+  "prediction_file_unchanged_during_scoring": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "metric_generation": "deterministic_offline"
+}
