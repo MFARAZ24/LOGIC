@@ -1,0 +1,16 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-GATE-HELDOUT-1.0-MISTRAL_7B_INTENT_GRAPH-SCORE-2.3",
+  "pipeline_version": "2.3.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-GATE-HELDOUT-1.0",
+  "gate_version": "1.0.0",
+  "gate_spec_sha256": "8133df8ac19a28a32be0d473bbd75cfa1e81b99add4758f714ce35810341bfbb",
+  "model_input_sha256": "091cb10d2a006faef7d0fc300fdd22294b0b25b52ed96afb0740706792559fa6",
+  "oracle_free_design_sha256": "125b63e17a1447225c157ca387012248e760a8afaf615e1f0b6d8163fe783f0a",
+  "oracle_sha256": "1fb28a4f5192ca7bf3e6ca8f0b39958c8f69d3e95c12279e6159ba644085b959",
+  "prediction_sha256": "a27a70f0f1914af130021bdc0bf5775c67cf0a2ae880afd55d59d12e1cac913b",
+  "prediction_file_unchanged_during_scoring": true,
+  "inference_and_scoring_processes_separate": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "posthoc_tuning_allowed": false
+}
