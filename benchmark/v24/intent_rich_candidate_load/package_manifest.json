@@ -1,0 +1,39 @@
+{
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-RICH-CANDIDATE-LOAD-1.0",
+  "pipeline_version": "2.4.0",
+  "intent_prompt_version": "1.3.0",
+  "graph_nodes": 10000,
+  "candidate_counts": [
+    4,
+    16,
+    64
+  ],
+  "trials_per_candidate_count": 4,
+  "scenario_count": 12,
+  "seed": 2409,
+  "max_depth": 3,
+  "representations": [
+    "compact_delta",
+    "rich_local_graph_delta"
+  ],
+  "input_files": {
+    "compact_delta": "compact_delta_inputs.jsonl",
+    "rich_local_graph_delta": "rich_local_graph_delta_inputs.jsonl"
+  },
+  "input_sha256": {
+    "compact_delta": "108b24723b44f98f1f4b4c44f86f9745bfa84833519159bc49d68d0dbc0c45b4",
+    "rich_local_graph_delta": "f27999d1f1c1d539ca2e61e5ff76121976ac9275cb7c9630232f585f2156d208"
+  },
+  "oracle_free_design_file": "oracle_free_designs.jsonl",
+  "oracle_free_design_sha256": "a88d3d9aae244d413583445c477f24763582dffb649a7a953b6f4a5fcd6bedca",
+  "oracle_file": "oracle_reference.jsonl",
+  "oracle_sha256": "0e8f0d4ae48cb92efdefb90b677e4f2e7cfc3d40435ea37714738d3960307395",
+  "paired_requests_and_candidate_order": true,
+  "rich_context_bounded": true,
+  "model_receives_full_design": false,
+  "model_receives_oracle": false,
+  "prediction_and_scoring_commands_separate": true,
+  "posthoc_tuning_allowed": false,
+  "llm_calls_performed": 0,
+  "system_prompt_sha256": "a8479b8de17acc95876f2679f4281c4d869838cd9c8689b9cdb59b6b3dd99d6b"
+}
