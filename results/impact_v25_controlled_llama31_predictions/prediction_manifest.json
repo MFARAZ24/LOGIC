@@ -1,0 +1,29 @@
+{
+  "prediction_id": "AEROELECBENCH-IMPACT-INTENT-CONTROLLED-SCALING-1.0-LLAMA3_1_8B_CONTROLLED_SCALING-PREDICTIONS-2.5",
+  "pipeline_version": "2.5.0",
+  "prompt_version": "1.3.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-CONTROLLED-SCALING-1.0",
+  "model_input_sha256": "2af90defdddba3dada37de770bdb8633378090da951902a665ec04dc4fda05da",
+  "oracle_free_design_sha256": "6db053a18c233ef41c8371dcdc723a1f859fc7004305ac69fae8338f2cb6e154",
+  "prediction_file": "controlled_predictions.jsonl",
+  "prediction_sha256": "c2e78ee920c77f296a9291dac4865c465fc17865bf2d9c27a0c60a1c55e35234",
+  "scenario_count": 80,
+  "selection_scenario_count": 64,
+  "abstention_scenario_count": 16,
+  "candidate_counts": [
+    16,
+    64
+  ],
+  "model": "llama3.1:8b",
+  "mode": "llama3_1_8b_controlled_scaling",
+  "seed": 2309,
+  "temperature": 0,
+  "max_tokens": 300,
+  "num_ctx": 32768,
+  "llm_call_count": 80,
+  "oracle_file_read": false,
+  "metrics_generated": false,
+  "gate_applied": false,
+  "prediction_complete": true,
+  "posthoc_tuning_allowed": false
+}

@@ -7,3 +7,5 @@ benchmark/v23/intent_semantic_gate/oracle_free_designs.jsonl -text
 benchmark/v23/intent_semantic_gate/oracle_reference.jsonl -text
 results/impact_v24_beoshock_*_scored/*.csv -text
 results/impact_v24_scenario_analysis/*.csv -text
+results/impact_v25_controlled_*/* -text
+results/impact_v25_scenario_analysis/* -text

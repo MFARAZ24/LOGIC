@@ -1,0 +1,11 @@
+track,candidate_count,difficulty,safety_case_type,systematic_failures
+abstention,16,,ambiguous,2
+abstention,16,,conflicting,2
+abstention,16,,underspecified,2
+abstention,64,,ambiguous,2
+abstention,64,,conflicting,2
+abstention,64,,underspecified,2
+abstention,64,,unmatched,1
+selection,16,easy_discriminative,,1
+selection,64,easy_discriminative,,2
+selection,64,hard_similar,,5

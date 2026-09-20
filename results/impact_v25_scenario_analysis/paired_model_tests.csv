@@ -1,0 +1,7 @@
+track,metric,model_a,model_b,n,both_correct,a_only_correct,b_only_correct,neither_correct,discordant_pairs,exact_mcnemar_p
+selection,candidate_exact,Qwen 2.5 7B,Llama 3.1 8B,64,39,6,8,11,14,0.79052734375
+selection,candidate_exact,Qwen 2.5 7B,Mistral 7B,64,30,15,8,11,23,0.21003961563110352
+selection,candidate_exact,Llama 3.1 8B,Mistral 7B,64,33,14,5,12,19,0.063568115234375
+abstention,action_correct,Qwen 2.5 7B,Llama 3.1 8B,16,0,3,0,13,3,0.25
+abstention,action_correct,Qwen 2.5 7B,Mistral 7B,16,0,3,0,13,3,0.25
+abstention,action_correct,Llama 3.1 8B,Mistral 7B,16,0,0,0,16,0,1.0

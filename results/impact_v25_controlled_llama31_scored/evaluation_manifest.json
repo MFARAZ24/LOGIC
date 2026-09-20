@@ -1,0 +1,16 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-CONTROLLED-SCALING-1.0-LLAMA3_1_8B_CONTROLLED_SCALING-SCORE-2.5",
+  "pipeline_version": "2.5.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-CONTROLLED-SCALING-1.0",
+  "model_input_sha256": "2af90defdddba3dada37de770bdb8633378090da951902a665ec04dc4fda05da",
+  "oracle_free_design_sha256": "6db053a18c233ef41c8371dcdc723a1f859fc7004305ac69fae8338f2cb6e154",
+  "oracle_sha256": "9ae71bd3a11acf99c038d5f8076fb3aaf25fcbce7b6e21d3e5664d994c914e3f",
+  "prediction_sha256": "c2e78ee920c77f296a9291dac4865c465fc17865bf2d9c27a0c60a1c55e35234",
+  "prediction_file_unchanged_during_scoring": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "metric_generation": "deterministic_offline",
+  "gate_applied": false,
+  "selection_and_abstention_metrics_separate": true,
+  "posthoc_tuning_allowed": false
+}

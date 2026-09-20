@@ -1,0 +1,12 @@
+AeroElecBench v2.5 Scenario-Level Analysis
+Models: 3
+Scenario-model records: 240
+Unique scenarios: 80
+Systematic failures: 21
+
+Interpretation:
+- Selection success uses exact candidate-set accuracy.
+- Abstention success uses correct action classification.
+- Rejected or malformed output is reported separately and is not counted as safe abstention.
+- Model comparisons use exact paired McNemar tests over identical scenarios.
+- Candidate-load comparisons remain stratified rather than falsely treated as identical scenario pairs.
