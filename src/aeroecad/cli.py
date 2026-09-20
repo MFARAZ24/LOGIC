@@ -18,6 +18,14 @@ from .impact_agent import IMPACT_MODES
 from .impact_assurance_v2 import DEFAULT_OUTPUT as ASSURANCE_V2_OUTPUT
 from .impact_assurance_v2 import run_assurance_v2
 from .impact_comparison import DEFAULT_COMPARISON_OUTPUT, run_impact_comparison
+from .impact_comprehensive_v26 import DEFAULT_AUDIT as COMPREHENSIVE_AUDIT
+from .impact_comprehensive_v26 import DEFAULT_CANDIDATE_COUNTS as COMPREHENSIVE_CANDIDATE_COUNTS
+from .impact_comprehensive_v26 import DEFAULT_GRAPH_SIZES as COMPREHENSIVE_GRAPH_SIZES
+from .impact_comprehensive_v26 import DEFAULT_PACKAGE as COMPREHENSIVE_PACKAGE
+from .impact_comprehensive_v26 import DEFAULT_PREDICTIONS as COMPREHENSIVE_PREDICTIONS
+from .impact_comprehensive_v26 import DEFAULT_SCORES as COMPREHENSIVE_SCORES
+from .impact_comprehensive_v26 import audit_comprehensive_prompts, prepare_comprehensive_package
+from .impact_comprehensive_v26 import run_comprehensive_predictions, score_comprehensive_predictions
 from .impact_controlled_scaling import DEFAULT_AUDIT as CONTROLLED_AUDIT
 from .impact_controlled_scaling import DEFAULT_CANDIDATE_COUNTS as CONTROLLED_CANDIDATE_COUNTS
 from .impact_controlled_scaling import DEFAULT_PACKAGE as CONTROLLED_PACKAGE
@@ -391,6 +399,35 @@ def _parser() -> argparse.ArgumentParser:
     controlled_score.add_argument("--package-dir", type=Path, default=CONTROLLED_PACKAGE)
     controlled_score.add_argument("--prediction-dir", type=Path, default=CONTROLLED_PREDICTIONS)
     controlled_score.add_argument("--output-dir", type=Path, default=CONTROLLED_SCORES)
+    comprehensive_prepare = subparsers.add_parser(
+        "impact-intent-comprehensive-prepare",
+        help="Freeze the v2.6 paired load, safety, gate, and graph-replay benchmark",
+    )
+    comprehensive_prepare.add_argument("--package-dir", type=Path, default=COMPREHENSIVE_PACKAGE)
+    comprehensive_prepare.add_argument("--candidate-counts", nargs="+", type=int, default=list(COMPREHENSIVE_CANDIDATE_COUNTS))
+    comprehensive_prepare.add_argument("--graph-sizes", nargs="+", type=int, default=list(COMPREHENSIVE_GRAPH_SIZES))
+    comprehensive_prepare.add_argument("--max-depth", type=int, default=3)
+    comprehensive_prepare.add_argument("--seed", type=int, default=2609)
+    comprehensive_audit = subparsers.add_parser("impact-intent-comprehensive-audit", help="Audit v2.6 prompts without model or oracle calls")
+    comprehensive_audit.add_argument("--package-dir", type=Path, default=COMPREHENSIVE_PACKAGE)
+    comprehensive_audit.add_argument("--output-dir", type=Path, default=COMPREHENSIVE_AUDIT)
+    comprehensive_audit.add_argument("--num-ctx", type=int, default=32_768)
+    comprehensive_audit.add_argument("--max-tokens", type=int, default=300)
+    comprehensive_audit.add_argument("--assumed-chars-per-token", type=float, default=2.0)
+    comprehensive_predict = subparsers.add_parser("impact-intent-comprehensive-predict", help="Run resumable oracle-free v2.6 inference and derive gated output")
+    comprehensive_predict.add_argument("--model", default="qwen2.5:7b")
+    comprehensive_predict.add_argument("--package-dir", type=Path, default=COMPREHENSIVE_PACKAGE)
+    comprehensive_predict.add_argument("--output-dir", type=Path, default=COMPREHENSIVE_PREDICTIONS)
+    comprehensive_predict.add_argument("--base-url", default="http://localhost:11434")
+    comprehensive_predict.add_argument("--timeout", type=float, default=900.0)
+    comprehensive_predict.add_argument("--seed", type=int, default=2609)
+    comprehensive_predict.add_argument("--max-tokens", type=int, default=300)
+    comprehensive_predict.add_argument("--num-ctx", type=int, default=32_768)
+    comprehensive_score = subparsers.add_parser("impact-intent-comprehensive-score", help="Score frozen v2.6 modes and replay graph scales offline")
+    comprehensive_score.add_argument("--package-dir", type=Path, default=COMPREHENSIVE_PACKAGE)
+    comprehensive_score.add_argument("--prediction-dir", type=Path, default=COMPREHENSIVE_PREDICTIONS)
+    comprehensive_score.add_argument("--output-dir", type=Path, default=COMPREHENSIVE_SCORES)
+    comprehensive_score.add_argument("--skip-graph-replay", action="store_true")
     return parser
 
 
@@ -735,6 +772,22 @@ def main() -> None:
             "results": str(args.output_dir), "scoring": "offline_oracle_only",
             "selection_and_abstention_metrics_separate": True,
         }, indent=2))
+        return
+    if args.command == "impact-intent-comprehensive-prepare":
+        manifest = prepare_comprehensive_package(args.package_dir, tuple(args.candidate_counts), tuple(args.graph_sizes), args.seed, args.max_depth)
+        print(json.dumps({"status":"frozen","package_id":manifest["package_id"],"scenario_count":manifest["scenario_count"],"selection_scenarios":manifest["selection_scenario_count"],"abstention_scenarios":manifest["abstention_scenario_count"],"candidate_counts":manifest["candidate_counts"],"graph_sizes":manifest["graph_sizes"],"planned_total_llm_calls":manifest["planned_total_llm_calls"],"package":str(args.package_dir),"llm_calls":0}, indent=2))
+        return
+    if args.command == "impact-intent-comprehensive-audit":
+        audit = audit_comprehensive_prompts(args.package_dir,args.output_dir,args.num_ctx,args.max_tokens,args.assumed_chars_per_token)
+        print(json.dumps({"status":"complete","scenario_count":audit["scenario_count"],"all_fit_context":audit["all_fit_context"],"results":str(args.output_dir),"llm_calls":0,"oracle_file_read":False}, indent=2))
+        return
+    if args.command == "impact-intent-comprehensive-predict":
+        manifest = run_comprehensive_predictions(args.model,args.package_dir,args.output_dir,args.base_url,args.timeout,args.seed,args.max_tokens,args.num_ctx)
+        print(json.dumps({"status":"complete","scenario_count":manifest["scenario_count"],"model":manifest["model"],"num_ctx":manifest["num_ctx"],"predictions":str(args.output_dir),"oracle_file_read":False,"metrics_generated":False,"derived_gate_llm_calls":0}, indent=2))
+        return
+    if args.command == "impact-intent-comprehensive-score":
+        metrics = score_comprehensive_predictions(args.package_dir,args.prediction_dir,args.output_dir,not args.skip_graph_replay)
+        print(json.dumps({"status":"complete","scenario_count":metrics["scenario_count"],"model":metrics["model"],"results":str(args.output_dir),"scoring":"offline_oracle_only"}, indent=2))
         return
     if args.command == "llm-experiment":
         if not args.benchmark.exists():
