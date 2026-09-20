@@ -1,0 +1,12 @@
+{"candidate_count": 4, "configuration_id": "V26-C004-E-C", "difficulty": "easy_discriminative", "graph_sizes": [1000, 10000, 100000], "kind": "component", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 4, "configuration_id": "V26-C004-E-W", "difficulty": "easy_discriminative", "graph_sizes": [1000, 10000, 100000], "kind": "wire", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 4, "configuration_id": "V26-C004-H-C", "difficulty": "hard_similar", "graph_sizes": [1000, 10000, 100000], "kind": "component", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 4, "configuration_id": "V26-C004-H-W", "difficulty": "hard_similar", "graph_sizes": [1000, 10000, 100000], "kind": "wire", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 16, "configuration_id": "V26-C016-E-C", "difficulty": "easy_discriminative", "graph_sizes": [1000, 10000, 100000], "kind": "component", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 16, "configuration_id": "V26-C016-E-W", "difficulty": "easy_discriminative", "graph_sizes": [1000, 10000, 100000], "kind": "wire", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 16, "configuration_id": "V26-C016-H-C", "difficulty": "hard_similar", "graph_sizes": [1000, 10000, 100000], "kind": "component", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 16, "configuration_id": "V26-C016-H-W", "difficulty": "hard_similar", "graph_sizes": [1000, 10000, 100000], "kind": "wire", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 64, "configuration_id": "V26-C064-E-C", "difficulty": "easy_discriminative", "graph_sizes": [1000, 10000, 100000], "kind": "component", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 64, "configuration_id": "V26-C064-E-W", "difficulty": "easy_discriminative", "graph_sizes": [1000, 10000, 100000], "kind": "wire", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 64, "configuration_id": "V26-C064-H-C", "difficulty": "hard_similar", "graph_sizes": [1000, 10000, 100000], "kind": "component", "source_candidate_count": 128, "source_seed": 2710}
+{"candidate_count": 64, "configuration_id": "V26-C064-H-W", "difficulty": "hard_similar", "graph_sizes": [1000, 10000, 100000], "kind": "wire", "source_candidate_count": 128, "source_seed": 2710}
