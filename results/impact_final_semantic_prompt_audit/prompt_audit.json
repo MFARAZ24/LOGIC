@@ -1,0 +1,10 @@
+{
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-EXTENSION-1.0",
+  "scenario_count": 48,
+  "num_ctx": 32768,
+  "max_tokens": 300,
+  "all_fit_context": true,
+  "llm_calls": 0,
+  "oracle_file_read": false,
+  "model_input_sha256": "466ec7acc283d758c3f8d537b1769ee33524f01c1e91c23263ae0880363d727a"
+}
