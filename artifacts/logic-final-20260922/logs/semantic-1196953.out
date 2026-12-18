@@ -1,0 +1,235 @@
+===== SEMANTIC GPU PREFLIGHT =====
+2026-09-20T23:11:19-05:00
+compute202513
+SLURM_JOB_ID=1196953
+CUDA_VISIBLE_DEVICES=0
+Sun Sep 20 23:11:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.58.03              Driver Version: 595.58.03      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:01:00.0 Off |                    0 |
+| N/A   20C    P8             30W /  600W |       0MiB /  97887MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+........................................................................ [ 67%]
+...................................                                      [100%]
+107 passed in 35.35s
+===== STARTING OLLAMA =====
+{"version":"0.34.0"}NAME           ID              SIZE      MODIFIED   
+mistral:7b     6577803aa9a0    4.4 GB    3 days ago    
+llama3.1:8b    46e0c10c039e    4.9 GB    3 days ago    
+qwen2.5:7b     845dbda0ea48    4.7 GB    3 days ago    
+===== SEALING ORACLE =====
+===== WARMING: qwen2.5:7b =====
+{
+  "model": "qwen2.5:7b",
+  "response": "READY",
+  "done": true,
+  "done_reason": "stop"
+}
+NAME          ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+qwen2.5:7b    845dbda0ea48    6.6 GB    100% GPU     32768      9 minutes from now    
+GPU warm-up passed for qwen2.5:7b
+===== PREDICTING: qwen2.5:7b =====
+{
+  "status": "complete",
+  "scenario_count": 48,
+  "model": "qwen2.5:7b",
+  "predictions": "results/impact_final_semantic_qwen_predictions",
+  "oracle_file_read": false
+}
+===== WARMING: llama3.1:8b =====
+{
+  "model": "llama3.1:8b",
+  "response": "READY",
+  "done": true,
+  "done_reason": "stop"
+}
+NAME           ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+llama3.1:8b    46e0c10c039e    9.2 GB    100% GPU     32768      9 minutes from now    
+GPU warm-up passed for llama3.1:8b
+===== PREDICTING: llama3.1:8b =====
+[semantic] scenario 1/48 SEM-SEMANTIC_MULTI-T03-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 2/48 SEM-EXACT_ALIAS-T04-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 3/48 SEM-EXACT_ALIAS-T03-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 4/48 SEM-SEMANTIC_MULTI-T04-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 5/48 SEM-SEMANTIC_MULTI-T01-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 6/48 SEM-SEMANTIC_MULTI-T02-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 7/48 SEM-RELATIONAL_PARAPHRASE-T01-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 8/48 SEM-RELATIONAL_PARAPHRASE-T02-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 9/48 SEM-RELATIONAL_PARAPHRASE-T04-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 10/48 SEM-EXACT_ALIAS-T02-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 11/48 SEM-FUNCTIONAL_PARAPHRASE-T02-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 12/48 SEM-RELATIONAL_PARAPHRASE-T04-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 13/48 SEM-FUNCTIONAL_PARAPHRASE-T01-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 14/48 SEM-SEMANTIC_MULTI-T03-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 15/48 SEM-RELATIONAL_PARAPHRASE-T03-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 16/48 SEM-RELATIONAL_PARAPHRASE-T03-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 17/48 SEM-SEMANTIC_MULTI-T01-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 18/48 SEM-RELATIONAL_PARAPHRASE-T02-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 19/48 SEM-FUNCTIONAL_PARAPHRASE-T04-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 20/48 SEM-EXACT_ALIAS-T01-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 21/48 SEM-FUNCTIONAL_PARAPHRASE-T03-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 22/48 SEM-EXACT_ALIAS-T02-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 23/48 SEM-FUNCTIONAL_PARAPHRASE-T02-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 24/48 SEM-SEMANTIC_MULTI-T04-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 25/48 SEM-EXACT_ALIAS-T01-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 26/48 SEM-RELATIONAL_PARAPHRASE-T02-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 27/48 SEM-EXACT_ALIAS-T03-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 28/48 SEM-RELATIONAL_PARAPHRASE-T04-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 29/48 SEM-SEMANTIC_MULTI-T02-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 30/48 SEM-EXACT_ALIAS-T01-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 31/48 SEM-FUNCTIONAL_PARAPHRASE-T04-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 32/48 SEM-FUNCTIONAL_PARAPHRASE-T02-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 33/48 SEM-EXACT_ALIAS-T03-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 34/48 SEM-SEMANTIC_MULTI-T04-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 35/48 SEM-RELATIONAL_PARAPHRASE-T01-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 36/48 SEM-SEMANTIC_MULTI-T01-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 37/48 SEM-SEMANTIC_MULTI-T02-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 38/48 SEM-FUNCTIONAL_PARAPHRASE-T01-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 39/48 SEM-EXACT_ALIAS-T04-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 40/48 SEM-EXACT_ALIAS-T04-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 41/48 SEM-FUNCTIONAL_PARAPHRASE-T04-C064 candidates=64 model=llama3.1:8b
+[semantic] scenario 42/48 SEM-RELATIONAL_PARAPHRASE-T03-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 43/48 SEM-FUNCTIONAL_PARAPHRASE-T01-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 44/48 SEM-RELATIONAL_PARAPHRASE-T01-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 45/48 SEM-SEMANTIC_MULTI-T03-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 46/48 SEM-FUNCTIONAL_PARAPHRASE-T03-C004 candidates=4 model=llama3.1:8b
+[semantic] scenario 47/48 SEM-EXACT_ALIAS-T02-C016 candidates=16 model=llama3.1:8b
+[semantic] scenario 48/48 SEM-FUNCTIONAL_PARAPHRASE-T03-C016 candidates=16 model=llama3.1:8b
+{
+  "status": "complete",
+  "scenario_count": 48,
+  "model": "llama3.1:8b",
+  "predictions": "results/impact_final_semantic_llama31_predictions",
+  "oracle_file_read": false
+}
+===== WARMING: mistral:7b =====
+{
+  "model": "mistral:7b",
+  "response": " READY",
+  "done": true,
+  "done_reason": "stop"
+}
+NAME          ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+mistral:7b    6577803aa9a0    8.9 GB    100% GPU     32768      9 minutes from now    
+GPU warm-up passed for mistral:7b
+===== PREDICTING: mistral:7b =====
+[semantic] scenario 1/48 SEM-SEMANTIC_MULTI-T03-C064 candidates=64 model=mistral:7b
+[semantic] scenario 2/48 SEM-EXACT_ALIAS-T04-C016 candidates=16 model=mistral:7b
+[semantic] scenario 3/48 SEM-EXACT_ALIAS-T03-C016 candidates=16 model=mistral:7b
+[semantic] scenario 4/48 SEM-SEMANTIC_MULTI-T04-C064 candidates=64 model=mistral:7b
+[semantic] scenario 5/48 SEM-SEMANTIC_MULTI-T01-C016 candidates=16 model=mistral:7b
+[semantic] scenario 6/48 SEM-SEMANTIC_MULTI-T02-C004 candidates=4 model=mistral:7b
+[semantic] scenario 7/48 SEM-RELATIONAL_PARAPHRASE-T01-C004 candidates=4 model=mistral:7b
+[semantic] scenario 8/48 SEM-RELATIONAL_PARAPHRASE-T02-C064 candidates=64 model=mistral:7b
+[semantic] scenario 9/48 SEM-RELATIONAL_PARAPHRASE-T04-C016 candidates=16 model=mistral:7b
+[semantic] scenario 10/48 SEM-EXACT_ALIAS-T02-C004 candidates=4 model=mistral:7b
+[semantic] scenario 11/48 SEM-FUNCTIONAL_PARAPHRASE-T02-C064 candidates=64 model=mistral:7b
+[semantic] scenario 12/48 SEM-RELATIONAL_PARAPHRASE-T04-C064 candidates=64 model=mistral:7b
+[semantic] scenario 13/48 SEM-FUNCTIONAL_PARAPHRASE-T01-C064 candidates=64 model=mistral:7b
+[semantic] scenario 14/48 SEM-SEMANTIC_MULTI-T03-C016 candidates=16 model=mistral:7b
+[semantic] scenario 15/48 SEM-RELATIONAL_PARAPHRASE-T03-C064 candidates=64 model=mistral:7b
+[semantic] scenario 16/48 SEM-RELATIONAL_PARAPHRASE-T03-C016 candidates=16 model=mistral:7b
+[semantic] scenario 17/48 SEM-SEMANTIC_MULTI-T01-C064 candidates=64 model=mistral:7b
+[semantic] scenario 18/48 SEM-RELATIONAL_PARAPHRASE-T02-C004 candidates=4 model=mistral:7b
+[semantic] scenario 19/48 SEM-FUNCTIONAL_PARAPHRASE-T04-C016 candidates=16 model=mistral:7b
+[semantic] scenario 20/48 SEM-EXACT_ALIAS-T01-C004 candidates=4 model=mistral:7b
+[semantic] scenario 21/48 SEM-FUNCTIONAL_PARAPHRASE-T03-C064 candidates=64 model=mistral:7b
+[semantic] scenario 22/48 SEM-EXACT_ALIAS-T02-C064 candidates=64 model=mistral:7b
+[semantic] scenario 23/48 SEM-FUNCTIONAL_PARAPHRASE-T02-C004 candidates=4 model=mistral:7b
+[semantic] scenario 24/48 SEM-SEMANTIC_MULTI-T04-C004 candidates=4 model=mistral:7b
+[semantic] scenario 25/48 SEM-EXACT_ALIAS-T01-C016 candidates=16 model=mistral:7b
+[semantic] scenario 26/48 SEM-RELATIONAL_PARAPHRASE-T02-C016 candidates=16 model=mistral:7b
+[semantic] scenario 27/48 SEM-EXACT_ALIAS-T03-C064 candidates=64 model=mistral:7b
+[semantic] scenario 28/48 SEM-RELATIONAL_PARAPHRASE-T04-C004 candidates=4 model=mistral:7b
+[semantic] scenario 29/48 SEM-SEMANTIC_MULTI-T02-C016 candidates=16 model=mistral:7b
+[semantic] scenario 30/48 SEM-EXACT_ALIAS-T01-C064 candidates=64 model=mistral:7b
+[semantic] scenario 31/48 SEM-FUNCTIONAL_PARAPHRASE-T04-C004 candidates=4 model=mistral:7b
+[semantic] scenario 32/48 SEM-FUNCTIONAL_PARAPHRASE-T02-C016 candidates=16 model=mistral:7b
+[semantic] scenario 33/48 SEM-EXACT_ALIAS-T03-C004 candidates=4 model=mistral:7b
+[semantic] scenario 34/48 SEM-SEMANTIC_MULTI-T04-C016 candidates=16 model=mistral:7b
+[semantic] scenario 35/48 SEM-RELATIONAL_PARAPHRASE-T01-C064 candidates=64 model=mistral:7b
+[semantic] scenario 36/48 SEM-SEMANTIC_MULTI-T01-C004 candidates=4 model=mistral:7b
+[semantic] scenario 37/48 SEM-SEMANTIC_MULTI-T02-C064 candidates=64 model=mistral:7b
+[semantic] scenario 38/48 SEM-FUNCTIONAL_PARAPHRASE-T01-C004 candidates=4 model=mistral:7b
+[semantic] scenario 39/48 SEM-EXACT_ALIAS-T04-C004 candidates=4 model=mistral:7b
+[semantic] scenario 40/48 SEM-EXACT_ALIAS-T04-C064 candidates=64 model=mistral:7b
+[semantic] scenario 41/48 SEM-FUNCTIONAL_PARAPHRASE-T04-C064 candidates=64 model=mistral:7b
+[semantic] scenario 42/48 SEM-RELATIONAL_PARAPHRASE-T03-C004 candidates=4 model=mistral:7b
+[semantic] scenario 43/48 SEM-FUNCTIONAL_PARAPHRASE-T01-C016 candidates=16 model=mistral:7b
+[semantic] scenario 44/48 SEM-RELATIONAL_PARAPHRASE-T01-C016 candidates=16 model=mistral:7b
+[semantic] scenario 45/48 SEM-SEMANTIC_MULTI-T03-C004 candidates=4 model=mistral:7b
+[semantic] scenario 46/48 SEM-FUNCTIONAL_PARAPHRASE-T03-C004 candidates=4 model=mistral:7b
+[semantic] scenario 47/48 SEM-EXACT_ALIAS-T02-C016 candidates=16 model=mistral:7b
+[semantic] scenario 48/48 SEM-FUNCTIONAL_PARAPHRASE-T03-C016 candidates=16 model=mistral:7b
+{
+  "status": "complete",
+  "scenario_count": 48,
+  "model": "mistral:7b",
+  "predictions": "results/impact_final_semantic_mistral_predictions",
+  "oracle_file_read": false
+}
+===== RESTORING ORACLE =====
+Oracle restored.
+===== SCORING: qwen =====
+{
+  "status": "complete",
+  "scenario_count": 48,
+  "model": "qwen2.5:7b",
+  "results": "results/impact_final_semantic_qwen_scored",
+  "scoring": "offline_oracle_only"
+}
+===== SCORING: llama31 =====
+{
+  "status": "complete",
+  "scenario_count": 48,
+  "model": "llama3.1:8b",
+  "results": "results/impact_final_semantic_llama31_scored",
+  "scoring": "offline_oracle_only"
+}
+===== SCORING: mistral =====
+{
+  "status": "complete",
+  "scenario_count": 48,
+  "model": "mistral:7b",
+  "results": "results/impact_final_semantic_mistral_scored",
+  "scoring": "offline_oracle_only"
+}
+PASS qwen: records=48 sha256=ef557f8ddbc726ae100e91eb2a51c13a63f3bc2bc7d60de002288488c334b44c
+PASS llama31: records=48 sha256=7b0c6f38711fc6b8c48fc5ba073374b8d7f6b98ea0dcddcf594e90b089cef49e
+PASS mistral: records=48 sha256=dcf33ef1e13eb3234122dd3a2784f9305e5a2345747c3b176bd49e2ae5534672
+ALL SEMANTIC PREDICTIONS AND SCORES VERIFIED
+Sun Sep 20 23:27:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.58.03              Driver Version: 595.58.03      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:01:00.0 Off |                    0 |
+| N/A   25C    P0             82W /  600W |    9139MiB /  97887MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         1464052      C   ...llama/lib/ollama/llama-server       9130MiB |
++-----------------------------------------------------------------------------------------+
+SEMANTIC_EXTENSION_COMPLETE

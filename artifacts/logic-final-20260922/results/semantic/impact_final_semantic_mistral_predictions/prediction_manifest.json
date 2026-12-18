@@ -1,0 +1,19 @@
+{
+  "prediction_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-EXTENSION-1.0-mistral:7b-PREDICTIONS",
+  "pipeline_version": "2.7.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-EXTENSION-1.0",
+  "model_input_sha256": "466ec7acc283d758c3f8d537b1769ee33524f01c1e91c23263ae0880363d727a",
+  "prediction_file": "semantic_predictions.jsonl",
+  "prediction_sha256": "dcf33ef1e13eb3234122dd3a2784f9305e5a2345747c3b176bd49e2ae5534672",
+  "scenario_count": 48,
+  "model": "mistral:7b",
+  "seed": 2709,
+  "temperature": 0,
+  "max_tokens": 300,
+  "num_ctx": 32768,
+  "llm_call_count": 48,
+  "derived_mode_llm_call_count": 0,
+  "oracle_file_read": false,
+  "metrics_generated": false,
+  "prediction_complete": true
+}

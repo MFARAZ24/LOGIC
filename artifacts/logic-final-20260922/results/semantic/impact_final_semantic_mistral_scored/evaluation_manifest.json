@@ -1,0 +1,10 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-EXTENSION-1.0-mistral:7b-SCORE",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-EXTENSION-1.0",
+  "model_input_sha256": "466ec7acc283d758c3f8d537b1769ee33524f01c1e91c23263ae0880363d727a",
+  "oracle_sha256": "613c49867b6d4c53f14fbdd77da880d16ba1ddf932d7925124b1b189fddcfc94",
+  "prediction_sha256": "dcf33ef1e13eb3234122dd3a2784f9305e5a2345747c3b176bd49e2ae5534672",
+  "oracle_loaded_only_by_scoring": true,
+  "oracle_correction_performed": false,
+  "graph_replay_additional_llm_calls": 0
+}

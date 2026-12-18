@@ -1,0 +1,13 @@
+dataset,model,evidence_state,selected_candidates,correct,incorrect,correct_rate,incorrect_rate
+comprehensive,llama31,supported,101,97,4,0.9604,0.0396
+comprehensive,llama31,unsupported,116,0,116,0.0,1.0
+comprehensive,mistral,supported,84,80,4,0.9524,0.0476
+comprehensive,mistral,unsupported,117,0,117,0.0,1.0
+comprehensive,qwen,supported,101,97,4,0.9604,0.0396
+comprehensive,qwen,unsupported,64,0,64,0.0,1.0
+semantic,llama31,supported,31,31,0,1.0,0.0
+semantic,llama31,unsupported,45,11,34,0.2444,0.7556
+semantic,mistral,supported,21,20,1,0.9524,0.0476
+semantic,mistral,unsupported,61,9,52,0.1475,0.8525
+semantic,qwen,supported,21,20,1,0.9524,0.0476
+semantic,qwen,unsupported,24,11,13,0.4583,0.5417

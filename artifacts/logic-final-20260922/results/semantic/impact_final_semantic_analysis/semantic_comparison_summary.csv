@@ -1,0 +1,13 @@
+semantic_family,candidate_count,scenarios,semantic_opportunities,semantic_consensus,deterministic_advantages,all_llms_failed
+exact_alias,4,4,0,0,0,0
+exact_alias,16,4,0,0,0,0
+exact_alias,64,4,0,0,2,2
+functional_paraphrase,4,4,1,1,0,0
+functional_paraphrase,16,4,0,0,0,2
+functional_paraphrase,64,4,0,0,1,3
+relational_paraphrase,4,4,4,3,0,0
+relational_paraphrase,16,4,3,0,0,1
+relational_paraphrase,64,4,2,0,0,2
+semantic_multi,4,4,2,0,0,0
+semantic_multi,16,4,0,0,0,2
+semantic_multi,64,4,1,0,1,2

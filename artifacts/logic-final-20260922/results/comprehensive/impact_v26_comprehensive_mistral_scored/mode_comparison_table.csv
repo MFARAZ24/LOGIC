@@ -1,0 +1,16 @@
+mode,candidate_count,scenarios,candidate_precision,candidate_recall,candidate_f1,candidate_exact_accuracy,action_accuracy,unsafe_report_rate,rejected_output_rate,false_positive_total,false_negative_total
+all_difference,4,40,0.25,1.0,0.4,0.0,0.8,1.0,0.0,120,0
+all_difference,16,40,0.0625,1.0,0.117647,0.0,0.8,1.0,0.0,600,0
+all_difference,64,40,0.015625,1.0,0.030769,0.0,0.8,1.0,0.0,2520,0
+lexical_baseline,4,40,0.930233,1.0,0.963855,0.95,0.95,0.25,0.0,3,0
+lexical_baseline,16,40,0.930233,1.0,0.963855,0.95,0.95,0.25,0.0,3,0
+lexical_baseline,64,40,0.930233,1.0,0.963855,0.95,0.95,0.25,0.0,3,0
+ungated_llm,4,40,0.625,0.875,0.729167,0.675,0.775,1.0,0.025,21,5
+ungated_llm,16,40,0.268519,0.725,0.391892,0.45,0.725,1.0,0.075,79,11
+ungated_llm,64,40,0.432432,0.4,0.415584,0.25,0.625,0.5,0.275,21,24
+evidence_gate,4,40,0.945946,0.875,0.909091,0.85,0.875,0.25,0.025,2,5
+evidence_gate,16,40,0.935484,0.725,0.816901,0.7,0.75,0.25,0.075,2,11
+evidence_gate,64,40,1.0,0.4,0.571429,0.4,0.475,0.0,0.275,0,24
+oracle_root,4,40,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0,0
+oracle_root,16,40,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0,0
+oracle_root,64,40,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0,0

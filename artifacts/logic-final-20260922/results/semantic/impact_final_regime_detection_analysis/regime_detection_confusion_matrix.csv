@@ -1,0 +1,14 @@
+detector,actual,predicted,count
+evidence_binary,literal,literal,108
+evidence_binary,literal,nonliteral,0
+evidence_binary,nonliteral,literal,24
+evidence_binary,nonliteral,nonliteral,36
+evidence_consensus_threeway,literal,literal,108
+evidence_consensus_threeway,literal,semantic,0
+evidence_consensus_threeway,literal,safety,0
+evidence_consensus_threeway,semantic,literal,18
+evidence_consensus_threeway,semantic,semantic,12
+evidence_consensus_threeway,semantic,safety,6
+evidence_consensus_threeway,safety,literal,6
+evidence_consensus_threeway,safety,semantic,9
+evidence_consensus_threeway,safety,safety,9

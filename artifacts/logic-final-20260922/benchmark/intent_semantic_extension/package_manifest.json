@@ -1,0 +1,50 @@
+{
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-SEMANTIC-EXTENSION-1.0",
+  "pipeline_version": "2.7.0",
+  "prompt_version": "1.3.0",
+  "gate_version": "1.0.0",
+  "gate_spec_sha256": "8133df8ac19a28a32be0d473bbd75cfa1e81b99add4758f714ce35810341bfbb",
+  "scenario_count": 48,
+  "candidate_counts": [
+    4,
+    16,
+    64
+  ],
+  "semantic_families": [
+    "exact_alias",
+    "functional_paraphrase",
+    "relational_paraphrase",
+    "semantic_multi"
+  ],
+  "scenarios_per_family": 12,
+  "scenarios_per_candidate_count": 16,
+  "graph_sizes": [
+    1000,
+    10000,
+    100000
+  ],
+  "llm_calls_per_model": 48,
+  "planned_model_count": 3,
+  "planned_total_llm_calls": 144,
+  "model_input_file": "model_inputs.jsonl",
+  "model_input_sha256": "466ec7acc283d758c3f8d537b1769ee33524f01c1e91c23263ae0880363d727a",
+  "graph_replay_spec_file": "graph_replay_spec.json",
+  "graph_replay_spec_sha256": "5f71d4dce90fc70b46ae7f4581da3cd201039ec6dd16c3632922ea7b04519868",
+  "oracle_file": "oracle_reference.jsonl",
+  "oracle_sha256": "613c49867b6d4c53f14fbdd77da880d16ba1ddf932d7925124b1b189fddcfc94",
+  "modes": [
+    "all_difference",
+    "token_lexical",
+    "gate_only",
+    "ungated_llm",
+    "evidence_gate",
+    "oracle_root"
+  ],
+  "model_receives_oracle": false,
+  "gate_receives_oracle": false,
+  "all_methods_receive_identical_inputs": true,
+  "posthoc_tuning_allowed": false,
+  "llm_calls_performed": 0,
+  "seed": 2709,
+  "system_prompt_sha256": "a8479b8de17acc95876f2679f4281c4d869838cd9c8689b9cdb59b6b3dd99d6b"
+}

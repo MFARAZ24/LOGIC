@@ -1,0 +1,15 @@
+{
+  "evaluation_id": "AEROELECBENCH-IMPACT-INTENT-COMPREHENSIVE-1.0-QWEN_COMPREHENSIVE-SCORE-2.6",
+  "pipeline_version": "2.6.0",
+  "package_id": "AEROELECBENCH-IMPACT-INTENT-COMPREHENSIVE-1.0",
+  "model_input_sha256": "54eb9e2a4f671a69310cf179dc2f23a6e482a3e5344d1e63bfdc30c102780c7e",
+  "graph_replay_spec_sha256": "b59ab480fef5ae95232d8f1149303917a44783d086c6e38178458a20353fee03",
+  "oracle_sha256": "09b53029e79a43f12ac43a98cebee6aa975d1c6ba827f072d15025b7f0567649",
+  "prediction_sha256": "549d97e2ea544d53abc266c8fff9f519eee505750000bcf3e434a8a6b5c643f3",
+  "prediction_file_unchanged_during_scoring": true,
+  "oracle_loaded_only_by_scoring_command": true,
+  "oracle_correction_performed": false,
+  "graph_replay_additional_llm_calls": 0,
+  "gate_spec_sha256": "8133df8ac19a28a32be0d473bbd75cfa1e81b99add4758f714ce35810341bfbb",
+  "posthoc_tuning_allowed": false
+}

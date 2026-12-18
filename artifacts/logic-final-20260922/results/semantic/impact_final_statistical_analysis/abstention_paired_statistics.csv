@@ -1,0 +1,4 @@
+family,model,method_a,method_b,n,method_a_rate,method_b_rate,rate_difference,difference_ci_low,difference_ci_high,a_only_correct,b_only_correct,mcnemar_p,mcnemar_holm_p
+strict_abstention,qwen,evidence_empty,ungated,24,0.6667,0.4167,0.25,0.0833,0.4167,6,0,0.03125,0.03125
+strict_abstention,llama31,evidence_empty,ungated,24,0.6667,0.0,0.6667,0.4583,0.8333,16,0,3.1e-05,9.3e-05
+strict_abstention,mistral,evidence_empty,ungated,24,0.6667,0.0,0.6667,0.4583,0.8333,16,0,3.1e-05,9.3e-05

@@ -9,3 +9,5 @@ results/impact_v24_beoshock_*_scored/*.csv -text
 results/impact_v24_scenario_analysis/*.csv -text
 results/impact_v25_controlled_*/* -text
 results/impact_v25_scenario_analysis/* -text
+artifacts/** -text
+artifacts/** -text

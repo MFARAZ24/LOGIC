@@ -1,0 +1,9 @@
+{
+  "scenario_count": 48,
+  "semantic_opportunities": 13,
+  "semantic_consensus": 4,
+  "deterministic_advantages": 4,
+  "all_llms_failed": 14,
+  "gate_harmed_correct_llm": 22,
+  "gate_rescued_incorrect_llm": 4
+}

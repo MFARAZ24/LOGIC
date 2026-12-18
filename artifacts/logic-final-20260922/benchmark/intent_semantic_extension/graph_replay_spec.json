@@ -1,0 +1,10 @@
+{
+  "source_seed": 2710,
+  "source_candidate_count": 128,
+  "graph_sizes": [
+    1000,
+    10000,
+    100000
+  ],
+  "max_depth": 3
+}

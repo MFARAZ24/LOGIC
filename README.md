@@ -1,75 +1,114 @@
-# AeroECAD-Agent v0.2
+# LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace Electrical Systems
 
-AeroECAD-Agent is a research prototype for traceable, human-controlled verification of structured aerospace electrical-design data. It operates outside CATIA, uses only fictional synthetic artifacts, and is an engineer-facing review assistant—not an autonomous designer or certification authority.
+This repository holds the code, benchmark packages and frozen results for the paper
 
-## Included experiments
+> M. F. Shoaib, M. Qasim, M. A. Shaik, A. A. Mohammed, R. Raisulhaq, and R. Safdar,
+> "LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace Electrical Systems,"
+> in *Proc. IEEE Aerospace Conference*, Big Sky, MT, 2027.
 
-The prototype contains a seeded benchmark with 170 ECAD-like designs: 20 clean, 100 single-fault, and 50 mixed-fault cases. Its five fictional defect families are missing component attributes, duplicate identifiers, invalid connector-pin references, incompatible signal classes, and missing requirement traceability.
+Archived release: **DOI [TODO: Zenodo DOI after the first release]**
 
-Version 0.2 provides five review modes:
+LOGIC asks whether a method can pick, from the changes observed between two ECAD revisions,
+the subset that an engineering request actually authorizes, or abstain when it cannot. Selected
+changes are then propagated deterministically through a typed electrical traceability graph, so
+selection errors and propagation errors are measured separately.
 
-| Mode | Purpose |
+All scenarios, identifiers and design values are synthetic. No proprietary aircraft data is included.
+
+## Benchmark at a glance (freeze `logic-final-20260922`)
+
+| Group | Scenarios | Families | Package |
+|---|---|---|---|
+| General controlled selection | 96 | explicit single, paraphrased functional, multi-change, same-entity distractor | `benchmark/v26/intent_comprehensive/` (pipeline 2.6.0, seed 2609) |
+| Safety abstention | 24 | ambiguous, conflicting, underspecified, unmatched (6 each) | same package as above (120 scenarios total) |
+| Targeted semantic challenges | 48 | exact alias, functional paraphrase, relational paraphrase, semantic multi-change (12 each) | `benchmark/final/intent_semantic_extension/` (pipeline 2.7.0, seed 2709) |
+| **Total** | **168** | 144 answerable + 24 abstention | |
+
+Candidate inventories hold 4, 16 or 64 changes. Graph replay uses graphs of about 1K, 10K and 100K nodes with depth limit 3.
+Models: Qwen2.5-7B (`qwen2.5:7b`), Llama3.1-8B (`llama3.1:8b`) and Mistral-7B (`mistral:7b`) via Ollama, temperature 0,
+32,768-token context, 300-token output. 3 models x 168 scenarios = 504 frozen predictions.
+
+Each package stores model-visible inputs (`model_inputs.jsonl`), oracle references (`oracle_reference.jsonl`)
+and graph-replay specs separately. Models and the deterministic gate never read the oracle file; it is used only in offline scoring.
+
+The semantic challenges and the post-hoc policies (majority vote, consensus-adaptive gating, evidence-empty abstention,
+regime detection) are exploratory. See the paper's Threats to Validity.
+
+## Where the results are
+
+| Item | Location |
 |---|---|
-| `full` | Deterministic execution of all encoded rules |
-| `retrieval_guided` | Deterministic execution of rules selected from the review request |
-| `llm_only` | Local LLM reasoning with rule names and citation metadata, but no rule criteria |
-| `retrieval_grounded` | Local LLM reasoning with retrieved fictional rule criteria |
-| `hybrid_explainer` | Deterministic candidate detection followed by LLM verification and explanation |
+| Frozen archive (all results behind the paper's tables and figures) | `artifacts/logic-final-20260922/` |
+| Prompt audits | `artifacts/logic-final-20260922/results/{comprehensive,semantic}/impact_*_prompt_audit/` |
+| Frozen predictions (504) | `artifacts/logic-final-20260922/results/{comprehensive,semantic}/impact_*_{qwen,llama31,mistral}_predictions/` |
+| Scored results | `artifacts/logic-final-20260922/results/{comprehensive,semantic}/impact_*_{qwen,llama31,mistral}_scored/` |
+| Exploratory analyses | `artifacts/logic-final-20260922/results/semantic/impact_final_{adaptive_gate,majority_vote,abstention_policy,regime_detection}_analysis/` |
+| Statistics (paired bootstrap, exact McNemar, Holm) | `artifacts/logic-final-20260922/results/semantic/impact_final_{statistical_analysis,semantic_family_statistics}/` |
+| Token-lexical baseline on the 120 general and safety cases (computed after the freeze, deterministic) | `results/impact_final_token_lexical_general/`, made by `scripts/score_token_lexical_general.py` |
+| Slurm scripts, job logs, run commits | `artifacts/logic-final-20260922/{scripts,logs,provenance}/` |
+| Checksums | `artifacts/logic-final-20260922/SHA256SUMS.txt`, `FREEZE_MANIFEST.json` |
 
-All reports require human approval and perform zero automatic design modifications.
+Apart from `results/impact_final_token_lexical_general/`, everything under `results/` at the repository root is from earlier development versions (v0.3 to v2.5) and is not used in the paper.
 
-## Local setup
+## Verify the frozen artifacts
 
-Python 3.10 or newer, `uv`, and Ollama are required for the LLM experiment. The deterministic baseline does not require Ollama.
+```bash
+cd artifacts/logic-final-20260922
+sha256sum -c SHA256SUMS.txt
+```
 
-```powershell
+## Re-score from frozen predictions (no LLM or GPU needed)
+
+```bash
 uv sync
-uv run aeroecad experiment --seed 2027 --cases-per-rule 20 --clean-cases 20 --mixed-cases 50
-uv run python -m unittest discover -s tests -v
+A=artifacts/logic-final-20260922
+for m in qwen llama31 mistral; do
+  # General and safety cases (120)
+  uv run aeroecad impact-intent-comprehensive-score \
+    --package-dir $A/benchmark/intent_comprehensive \
+    --prediction-dir $A/results/comprehensive/impact_v26_comprehensive_${m}_predictions \
+    --output-dir rescored/impact_v26_comprehensive_${m}_scored
+  # Targeted semantic cases (48)
+  uv run aeroecad impact-intent-semantic-score \
+    --package-dir $A/benchmark/intent_semantic_extension \
+    --prediction-dir $A/results/semantic/impact_final_semantic_${m}_predictions \
+    --output-dir rescored/impact_final_semantic_${m}_scored
+done
 ```
 
-Verify the local Ollama service and the three comparison models:
+Add `--skip-graph-replay` to the comprehensive command to skip the 1K/10K/100K replay.
 
-```powershell
-uv run aeroecad ollama-check --models qwen2.5:7b llama3.1:8b mistral:7b
+## Regenerate predictions (needs Ollama and a GPU)
+
+```bash
+uv run aeroecad impact-intent-comprehensive-audit
+uv run aeroecad impact-intent-comprehensive-predict --model qwen2.5:7b \
+  --output-dir results/impact_v26_comprehensive_qwen_predictions \
+  --seed 2609 --max-tokens 300 --num-ctx 32768 --timeout 900
+uv run aeroecad impact-intent-semantic-audit
+uv run aeroecad impact-intent-semantic-predict --model qwen2.5:7b \
+  --output-dir results/impact_final_semantic_qwen_predictions \
+  --seed 2709 --max-tokens 300 --num-ctx 32768 --timeout 900
 ```
 
-The program only checks existing Ollama models; it never pulls or downloads a model.
+Repeat with `llama3.1:8b` and `mistral:7b`. Runs are resumable. Regenerated predictions can differ from the frozen
+ones because of model and runtime versions; the paper's numbers come from the frozen files.
 
-## Run the LLM comparison
+## Tests
 
-Start with a 21-call smoke test using Qwen:
-
-```powershell
-uv run aeroecad llm-experiment --models qwen2.5:7b --modes llm_only retrieval_grounded hybrid_explainer --profile smoke
+```bash
+uv run python -m pytest tests -q
 ```
 
-Then run the balanced 40-scenario pilot across all three models (360 total calls):
+## History
 
-```powershell
-uv run aeroecad llm-experiment --models qwen2.5:7b llama3.1:8b mistral:7b --modes llm_only retrieval_grounded hybrid_explainer --profile pilot
-```
+This repository started as AeroECAD-Agent v0.2, a rule-checking prototype with a 170-design synthetic benchmark
+(`benchmark/synthetic_benchmark.jsonl`, `WINDOWS_RUN_GUIDE.md`). That earlier work is kept for provenance and is not part of LOGIC.
 
-The complete 170-scenario comparison contains 1,530 calls:
+## Citation
 
-```powershell
-uv run aeroecad llm-experiment --models qwen2.5:7b llama3.1:8b mistral:7b --modes llm_only retrieval_grounded hybrid_explainer --profile full
-```
+See `CITATION.cff`, or cite the Zenodo DOI above.
 
-Runs are resumable. Each completed response is appended immediately to `results\llm\ollama_responses.jsonl`; if a run is interrupted, rerun the same command and completed model/mode/scenario combinations will be skipped. Smoke-test responses are also reused by the pilot and full profiles when the benchmark is unchanged.
+## License
 
-The structured outputs are:
-
-- `results\llm\llm_benchmark_summary.json`
-- `results\llm\llm_comparison.csv`
-- `results\llm\llm_preliminary_results.md`
-- `results\llm\llm_manifest.json`
-- `results\llm\ollama_responses.jsonl`
-
-The comparison reports detection precision, recall, F1, exact-scenario accuracy, clean specificity, unsupported-claim rate, parse success, invalid-finding rate, abstention, citation correctness, traceability completeness, token counts, and latency. Malformed or fabricated findings are penalized rather than silently ignored.
-
-`qwen2.5vl:7b` is intentionally excluded because this benchmark contains structured JSON rather than images. It can be evaluated later when schematic screenshots or rendered diagrams are added.
-
-## Interpretation boundary
-
-Perfect deterministic performance demonstrates correct execution within the encoded synthetic rule scope. LLM results measure behavior on the same controlled fictional cases. Neither result establishes airworthiness compliance, industrial performance, proprietary-data validity, or certification readiness.
+Code: MIT (see `LICENSE`). Benchmark data and results: [TODO: e.g. CC BY 4.0].

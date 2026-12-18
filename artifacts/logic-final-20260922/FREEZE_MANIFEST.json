@@ -1,0 +1,33 @@
+{
+  "freeze_id": "logic-final-20260922",
+  "created_utc": "2026-09-22T01:01:35.164362+00:00",
+  "benchmark": "LOGIC intent-grounded change-impact analysis",
+  "unique_scenarios": 168,
+  "comprehensive_scenarios": 120,
+  "semantic_extension_scenarios": 48,
+  "selection_scenarios": 144,
+  "abstention_scenarios": 24,
+  "models": [
+    "qwen2.5:7b",
+    "llama3.1:8b",
+    "mistral:7b"
+  ],
+  "frozen_llm_predictions": 504,
+  "additional_llm_calls_for_posthoc_analysis": 0,
+  "included_analyses": [
+    "comprehensive scoring",
+    "semantic-extension scoring",
+    "candidate evidence-state diagnosis",
+    "cross-model consensus-adaptive gating",
+    "majority-vote ensemble",
+    "evidence-empty abstention",
+    "paired bootstrap and McNemar statistics",
+    "semantic-family statistics",
+    "regime detection"
+  ],
+  "methodological_status": {
+    "predictions": "frozen primary artifacts",
+    "adaptive_majority_abstention_and_regime_analyses": "exploratory post-hoc analyses",
+    "oracle_use": "offline scoring only"
+  }
+}

@@ -1,0 +1,10 @@
+2764f8c benchmark: add paired semantic intent extension
+1e6f6da benchmark: freeze comprehensive intent scaling package
+2c70ea1 feat: add comprehensive intent scaling evaluation
+0078376 results: add controlled intent scaling study
+7207dae benchmark: freeze controlled intent scaling study
+d66b8d3 feat: benchmark controlled intent scaling
+f97e304 results: add rich candidate-load scaling study
+c349693 benchmark: freeze rich candidate-load scaling package
+b95ecbd feat: benchmark rich intent candidate scaling
+96915fa results: add semantic evidence gate heldout

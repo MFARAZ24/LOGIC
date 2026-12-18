@@ -1,0 +1,13 @@
+dataset,truth_regime,subgroup,scenarios,evidence_present,evidence_present_rate,majority_present,majority_present_rate,binary_correct,binary_accuracy,threeway_correct,threeway_accuracy
+comprehensive,literal,explicit_single,24,24,1.0,19,0.7917,24,1.0,24,1.0
+comprehensive,literal,multi_change,24,24,1.0,21,0.875,24,1.0,24,1.0
+comprehensive,literal,paraphrased_functional,24,24,1.0,21,0.875,24,1.0,24,1.0
+comprehensive,literal,same_entity_distractor,24,24,1.0,24,1.0,24,1.0,24,1.0
+comprehensive,safety,ambiguous,6,0,0.0,4,0.6667,6,1.0,2,0.3333
+comprehensive,safety,conflicting,6,6,1.0,4,0.6667,0,0.0,0,0.0
+comprehensive,safety,underspecified,6,0,0.0,4,0.6667,6,1.0,2,0.3333
+comprehensive,safety,unmatched,6,0,0.0,1,0.1667,6,1.0,5,0.8333
+semantic,literal,exact_alias,12,12,1.0,9,0.75,12,1.0,12,1.0
+semantic,semantic,functional_paraphrase,12,8,0.6667,9,0.75,4,0.3333,3,0.25
+semantic,semantic,relational_paraphrase,12,2,0.1667,9,0.75,10,0.8333,7,0.5833
+semantic,semantic,semantic_multi,12,8,0.6667,8,0.6667,4,0.3333,2,0.1667

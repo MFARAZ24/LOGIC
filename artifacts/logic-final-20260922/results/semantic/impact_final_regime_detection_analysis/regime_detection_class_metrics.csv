@@ -1,0 +1,6 @@
+detector,class,precision,recall,f1,support
+evidence_binary,literal,0.8182,1.0,0.9,108
+evidence_binary,nonliteral,1.0,0.6,0.75,60
+evidence_consensus_threeway,literal,0.8182,1.0,0.9,108
+evidence_consensus_threeway,semantic,0.5714,0.3333,0.4211,36
+evidence_consensus_threeway,safety,0.6,0.375,0.4615,24

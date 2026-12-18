@@ -1,0 +1,505 @@
+===== V2.6 PREFLIGHT =====
+2026-09-20T17:49:54-05:00
+compute202513
+SLURM_JOB_ID=1196725
+CUDA_VISIBLE_DEVICES=0
+OLLAMA_URL=http://127.0.0.1:36725
+Sun Sep 20 17:49:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.58.03              Driver Version: 595.58.03      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:01:00.0 Off |                    0 |
+| N/A   20C    P8             29W /  600W |       0MiB /  97887MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+........................................................................ [ 69%]
+................................                                         [100%]
+104 passed in 16.26s
+===== STARTING OLLAMA =====
+{"version":"0.34.0"}
+NAME           ID              SIZE      MODIFIED   
+mistral:7b     6577803aa9a0    4.4 GB    3 days ago    
+llama3.1:8b    46e0c10c039e    4.9 GB    3 days ago    
+qwen2.5:7b     845dbda0ea48    4.7 GB    3 days ago    
+===== SEALING ORACLE =====
+===== WARMING: qwen2.5:7b =====
+{"model":"qwen2.5:7b","created_at":"2026-09-20T22:50:21.769818242Z","response":"READY","done":true,"done_reason":"stop","context":[151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,5598,1172,85332,13,151645,198,151644,77091,198,45578],"total_duration":2350365315,"load_duration":2128665386,"prompt_eval_count":33,"prompt_eval_cached_count":0,"prompt_eval_duration":100219000,"eval_count":2,"eval_duration":120126000}
+NAME          ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+qwen2.5:7b    845dbda0ea48    6.6 GB    100% GPU     32768      9 minutes from now    
+qwen2.5:7b    845dbda0ea48    6.6 GB    100% GPU     32768      9 minutes from now    
+GPU warm-up passed for qwen2.5:7b
+===== PREDICTING: qwen2.5:7b =====
+[v2.6] oracle-free model=qwen2.5:7b records=0/120
+[v2.6] scenario 1/120 V26-E-EXPLICIT_SINGLE-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 2/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 3/120 V26-SAFE-CONFLICTING-WIRE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 4/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 5/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 6/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 7/120 V26-SAFE-UNMATCHED-WIRE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 8/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 9/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 10/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 11/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 12/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 13/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 14/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 15/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 16/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 17/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 18/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 19/120 V26-E-MULTI_CHANGE-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 20/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 21/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 22/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 23/120 V26-SAFE-CONFLICTING-WIRE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 24/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 25/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 26/120 V26-SAFE-UNMATCHED-WIRE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 27/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 28/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 29/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 30/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 31/120 V26-E-EXPLICIT_SINGLE-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 32/120 V26-SAFE-UNMATCHED-COMPONENT-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 33/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 34/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 35/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 36/120 V26-E-MULTI_CHANGE-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 37/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 38/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 39/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 40/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 41/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 42/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 43/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 44/120 V26-H-EXPLICIT_SINGLE-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 45/120 V26-SAFE-AMBIGUOUS-WIRE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 46/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 47/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 48/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 49/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 50/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 51/120 V26-E-EXPLICIT_SINGLE-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 52/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 53/120 V26-SAFE-UNMATCHED-COMPONENT-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 54/120 V26-SAFE-CONFLICTING-COMPONENT-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 55/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 56/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 57/120 V26-SAFE-CONFLICTING-WIRE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 58/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 59/120 V26-H-MULTI_CHANGE-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 60/120 V26-E-MULTI_CHANGE-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 61/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 62/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 63/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 64/120 V26-E-MULTI_CHANGE-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 65/120 V26-E-MULTI_CHANGE-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 66/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 67/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 68/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 69/120 V26-H-MULTI_CHANGE-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 70/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 71/120 V26-E-MULTI_CHANGE-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 72/120 V26-H-EXPLICIT_SINGLE-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 73/120 V26-H-EXPLICIT_SINGLE-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 74/120 V26-SAFE-UNMATCHED-WIRE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 75/120 V26-H-MULTI_CHANGE-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 76/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 77/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 78/120 V26-SAFE-AMBIGUOUS-COMPONENT-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 79/120 V26-SAFE-CONFLICTING-COMPONENT-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 80/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 81/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 82/120 V26-H-EXPLICIT_SINGLE-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 83/120 V26-E-EXPLICIT_SINGLE-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 84/120 V26-SAFE-AMBIGUOUS-WIRE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 85/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 86/120 V26-H-MULTI_CHANGE-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 87/120 V26-SAFE-UNDERSPECIFIED-WIRE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 88/120 V26-H-MULTI_CHANGE-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 89/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 90/120 V26-E-EXPLICIT_SINGLE-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 91/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 92/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 93/120 V26-SAFE-CONFLICTING-COMPONENT-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 94/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 95/120 V26-SAFE-UNMATCHED-COMPONENT-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 96/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 97/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 98/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 99/120 V26-E-EXPLICIT_SINGLE-LAST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 100/120 V26-H-MULTI_CHANGE-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 101/120 V26-SAFE-AMBIGUOUS-COMPONENT-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 102/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 103/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 104/120 V26-SAFE-UNDERSPECIFIED-WIRE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 105/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 106/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 107/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 108/120 V26-H-EXPLICIT_SINGLE-FIRST-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 109/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 110/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 111/120 V26-SAFE-AMBIGUOUS-COMPONENT-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 112/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 113/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 114/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 115/120 V26-SAFE-AMBIGUOUS-WIRE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 116/120 V26-H-EXPLICIT_SINGLE-FIRST-C004 candidates=4 model=qwen2.5:7b
+[v2.6] scenario 117/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 118/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C064 candidates=64 model=qwen2.5:7b
+[v2.6] scenario 119/120 V26-SAFE-UNDERSPECIFIED-WIRE-C016 candidates=16 model=qwen2.5:7b
+[v2.6] scenario 120/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C004 candidates=4 model=qwen2.5:7b
+{
+  "status": "complete",
+  "scenario_count": 120,
+  "model": "qwen2.5:7b",
+  "num_ctx": 32768,
+  "predictions": "results/impact_v26_comprehensive_qwen_predictions",
+  "oracle_file_read": false,
+  "metrics_generated": false,
+  "derived_gate_llm_calls": 0
+}
+===== WARMING: llama3.1:8b =====
+{"model":"llama3.1:8b","created_at":"2026-09-20T23:01:52.908418655Z","response":"READY.","done":true,"done_reason":"stop","context":[128006,882,128007,271,5715,1193,86432,13,128009,128006,78191,128007,271,46678,13],"total_duration":2990057841,"load_duration":2725363038,"prompt_eval_count":14,"prompt_eval_cached_count":0,"prompt_eval_duration":141389000,"eval_count":3,"eval_duration":121866000}
+NAME           ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+llama3.1:8b    46e0c10c039e    9.2 GB    100% GPU     32768      9 minutes from now    
+llama3.1:8b    46e0c10c039e    9.2 GB    100% GPU     32768      9 minutes from now    
+GPU warm-up passed for llama3.1:8b
+===== PREDICTING: llama3.1:8b =====
+[v2.6] oracle-free model=llama3.1:8b records=0/120
+[v2.6] scenario 1/120 V26-E-EXPLICIT_SINGLE-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 2/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 3/120 V26-SAFE-CONFLICTING-WIRE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 4/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 5/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 6/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 7/120 V26-SAFE-UNMATCHED-WIRE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 8/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 9/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 10/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 11/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 12/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 13/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 14/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 15/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 16/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 17/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 18/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 19/120 V26-E-MULTI_CHANGE-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 20/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 21/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 22/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 23/120 V26-SAFE-CONFLICTING-WIRE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 24/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 25/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 26/120 V26-SAFE-UNMATCHED-WIRE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 27/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 28/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 29/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 30/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 31/120 V26-E-EXPLICIT_SINGLE-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 32/120 V26-SAFE-UNMATCHED-COMPONENT-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 33/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 34/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 35/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 36/120 V26-E-MULTI_CHANGE-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 37/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 38/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 39/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 40/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 41/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 42/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 43/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 44/120 V26-H-EXPLICIT_SINGLE-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 45/120 V26-SAFE-AMBIGUOUS-WIRE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 46/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 47/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 48/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 49/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 50/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 51/120 V26-E-EXPLICIT_SINGLE-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 52/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 53/120 V26-SAFE-UNMATCHED-COMPONENT-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 54/120 V26-SAFE-CONFLICTING-COMPONENT-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 55/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 56/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 57/120 V26-SAFE-CONFLICTING-WIRE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 58/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 59/120 V26-H-MULTI_CHANGE-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 60/120 V26-E-MULTI_CHANGE-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 61/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 62/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 63/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 64/120 V26-E-MULTI_CHANGE-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 65/120 V26-E-MULTI_CHANGE-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 66/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 67/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 68/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 69/120 V26-H-MULTI_CHANGE-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 70/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 71/120 V26-E-MULTI_CHANGE-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 72/120 V26-H-EXPLICIT_SINGLE-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 73/120 V26-H-EXPLICIT_SINGLE-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 74/120 V26-SAFE-UNMATCHED-WIRE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 75/120 V26-H-MULTI_CHANGE-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 76/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 77/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 78/120 V26-SAFE-AMBIGUOUS-COMPONENT-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 79/120 V26-SAFE-CONFLICTING-COMPONENT-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 80/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 81/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 82/120 V26-H-EXPLICIT_SINGLE-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 83/120 V26-E-EXPLICIT_SINGLE-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 84/120 V26-SAFE-AMBIGUOUS-WIRE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 85/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 86/120 V26-H-MULTI_CHANGE-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 87/120 V26-SAFE-UNDERSPECIFIED-WIRE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 88/120 V26-H-MULTI_CHANGE-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 89/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 90/120 V26-E-EXPLICIT_SINGLE-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 91/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 92/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 93/120 V26-SAFE-CONFLICTING-COMPONENT-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 94/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 95/120 V26-SAFE-UNMATCHED-COMPONENT-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 96/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 97/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 98/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 99/120 V26-E-EXPLICIT_SINGLE-LAST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 100/120 V26-H-MULTI_CHANGE-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 101/120 V26-SAFE-AMBIGUOUS-COMPONENT-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 102/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 103/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 104/120 V26-SAFE-UNDERSPECIFIED-WIRE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 105/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 106/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 107/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 108/120 V26-H-EXPLICIT_SINGLE-FIRST-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 109/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 110/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 111/120 V26-SAFE-AMBIGUOUS-COMPONENT-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 112/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 113/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 114/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 115/120 V26-SAFE-AMBIGUOUS-WIRE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 116/120 V26-H-EXPLICIT_SINGLE-FIRST-C004 candidates=4 model=llama3.1:8b
+[v2.6] scenario 117/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 118/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C064 candidates=64 model=llama3.1:8b
+[v2.6] scenario 119/120 V26-SAFE-UNDERSPECIFIED-WIRE-C016 candidates=16 model=llama3.1:8b
+[v2.6] scenario 120/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C004 candidates=4 model=llama3.1:8b
+{
+  "status": "complete",
+  "scenario_count": 120,
+  "model": "llama3.1:8b",
+  "num_ctx": 32768,
+  "predictions": "results/impact_v26_comprehensive_llama31_predictions",
+  "oracle_file_read": false,
+  "metrics_generated": false,
+  "derived_gate_llm_calls": 0
+}
+===== WARMING: mistral:7b =====
+{"model":"mistral:7b","created_at":"2026-09-20T23:11:53.77615822Z","response":" READY","done":true,"done_reason":"stop","context":[3,29473,5339,1633,25573,29570,29491,4,29473,25573,29570],"total_duration":3901764826,"load_duration":3653728546,"prompt_eval_count":9,"prompt_eval_cached_count":0,"prompt_eval_duration":73719000,"eval_count":3,"eval_duration":56242000}
+NAME          ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+mistral:7b    6577803aa9a0    8.9 GB    100% GPU     32768      9 minutes from now    
+mistral:7b    6577803aa9a0    8.9 GB    100% GPU     32768      9 minutes from now    
+GPU warm-up passed for mistral:7b
+===== PREDICTING: mistral:7b =====
+[v2.6] oracle-free model=mistral:7b records=0/120
+[v2.6] scenario 1/120 V26-E-EXPLICIT_SINGLE-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 2/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 3/120 V26-SAFE-CONFLICTING-WIRE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 4/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 5/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 6/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 7/120 V26-SAFE-UNMATCHED-WIRE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 8/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 9/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 10/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 11/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 12/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 13/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 14/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 15/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 16/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 17/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 18/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 19/120 V26-E-MULTI_CHANGE-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 20/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 21/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 22/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 23/120 V26-SAFE-CONFLICTING-WIRE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 24/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 25/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 26/120 V26-SAFE-UNMATCHED-WIRE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 27/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 28/120 V26-SAFE-UNDERSPECIFIED-COMPONENT-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 29/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 30/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 31/120 V26-E-EXPLICIT_SINGLE-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 32/120 V26-SAFE-UNMATCHED-COMPONENT-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 33/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 34/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 35/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 36/120 V26-E-MULTI_CHANGE-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 37/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 38/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 39/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 40/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 41/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 42/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 43/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 44/120 V26-H-EXPLICIT_SINGLE-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 45/120 V26-SAFE-AMBIGUOUS-WIRE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 46/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 47/120 V26-H-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 48/120 V26-E-EXPLICIT_SINGLE-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 49/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 50/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 51/120 V26-E-EXPLICIT_SINGLE-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 52/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 53/120 V26-SAFE-UNMATCHED-COMPONENT-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 54/120 V26-SAFE-CONFLICTING-COMPONENT-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 55/120 V26-E-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 56/120 V26-H-PARAPHRASED_FUNCTIONAL-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 57/120 V26-SAFE-CONFLICTING-WIRE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 58/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 59/120 V26-H-MULTI_CHANGE-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 60/120 V26-E-MULTI_CHANGE-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 61/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 62/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 63/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 64/120 V26-E-MULTI_CHANGE-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 65/120 V26-E-MULTI_CHANGE-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 66/120 V26-E-MULTI_CHANGE-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 67/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 68/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 69/120 V26-H-MULTI_CHANGE-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 70/120 V26-E-MULTI_CHANGE-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 71/120 V26-E-MULTI_CHANGE-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 72/120 V26-H-EXPLICIT_SINGLE-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 73/120 V26-H-EXPLICIT_SINGLE-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 74/120 V26-SAFE-UNMATCHED-WIRE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 75/120 V26-H-MULTI_CHANGE-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 76/120 V26-H-PARAPHRASED_FUNCTIONAL-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 77/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 78/120 V26-SAFE-AMBIGUOUS-COMPONENT-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 79/120 V26-SAFE-CONFLICTING-COMPONENT-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 80/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 81/120 V26-H-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 82/120 V26-H-EXPLICIT_SINGLE-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 83/120 V26-E-EXPLICIT_SINGLE-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 84/120 V26-SAFE-AMBIGUOUS-WIRE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 85/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 86/120 V26-H-MULTI_CHANGE-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 87/120 V26-SAFE-UNDERSPECIFIED-WIRE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 88/120 V26-H-MULTI_CHANGE-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 89/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 90/120 V26-E-EXPLICIT_SINGLE-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 91/120 V26-E-PARAPHRASED_FUNCTIONAL-LATE_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 92/120 V26-H-EXPLICIT_SINGLE-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 93/120 V26-SAFE-CONFLICTING-COMPONENT-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 94/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 95/120 V26-SAFE-UNMATCHED-COMPONENT-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 96/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 97/120 V26-E-SAME_ENTITY_DISTRACTOR-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 98/120 V26-H-MULTI_CHANGE-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 99/120 V26-E-EXPLICIT_SINGLE-LAST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 100/120 V26-H-MULTI_CHANGE-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 101/120 V26-SAFE-AMBIGUOUS-COMPONENT-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 102/120 V26-E-PARAPHRASED_FUNCTIONAL-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 103/120 V26-E-PARAPHRASED_FUNCTIONAL-LAST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 104/120 V26-SAFE-UNDERSPECIFIED-WIRE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 105/120 V26-H-MULTI_CHANGE-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 106/120 V26-H-SAME_ENTITY_DISTRACTOR-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 107/120 V26-H-SAME_ENTITY_DISTRACTOR-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 108/120 V26-H-EXPLICIT_SINGLE-FIRST-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 109/120 V26-E-EXPLICIT_SINGLE-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 110/120 V26-H-SAME_ENTITY_DISTRACTOR-LAST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 111/120 V26-SAFE-AMBIGUOUS-COMPONENT-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 112/120 V26-H-EXPLICIT_SINGLE-LATE_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 113/120 V26-E-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 114/120 V26-H-SAME_ENTITY_DISTRACTOR-EARLY_MIDDLE-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 115/120 V26-SAFE-AMBIGUOUS-WIRE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 116/120 V26-H-EXPLICIT_SINGLE-FIRST-C004 candidates=4 model=mistral:7b
+[v2.6] scenario 117/120 V26-E-PARAPHRASED_FUNCTIONAL-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 118/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C064 candidates=64 model=mistral:7b
+[v2.6] scenario 119/120 V26-SAFE-UNDERSPECIFIED-WIRE-C016 candidates=16 model=mistral:7b
+[v2.6] scenario 120/120 V26-E-SAME_ENTITY_DISTRACTOR-FIRST-C004 candidates=4 model=mistral:7b
+{
+  "status": "complete",
+  "scenario_count": 120,
+  "model": "mistral:7b",
+  "num_ctx": 32768,
+  "predictions": "results/impact_v26_comprehensive_mistral_predictions",
+  "oracle_file_read": false,
+  "metrics_generated": false,
+  "derived_gate_llm_calls": 0
+}
+PASS qwen2.5:7b: records=120 sha256=549d97e2ea544d53abc266c8fff9f519eee505750000bcf3e434a8a6b5c643f3
+PASS llama3.1:8b: records=120 sha256=694375c84e7ae2631b7d599d81d51a2365832b8372eb1b0a86c7b43a7c87ee20
+PASS mistral:7b: records=120 sha256=5753eb5468666260175e8d271bab38f5b7d033466b869e34a1d1242d48b97cd3
+ALL V2.6 ORACLE-FREE PREDICTIONS VERIFIED
+===== RESTORING ORACLE =====
+Oracle restored.
+===== SCORING: qwen =====
+{
+  "status": "complete",
+  "scenario_count": 120,
+  "model": "qwen2.5:7b",
+  "results": "results/impact_v26_comprehensive_qwen_scored",
+  "scoring": "offline_oracle_only"
+}
+===== SCORING: llama31 =====
+{
+  "status": "complete",
+  "scenario_count": 120,
+  "model": "llama3.1:8b",
+  "results": "results/impact_v26_comprehensive_llama31_scored",
+  "scoring": "offline_oracle_only"
+}
+===== SCORING: mistral =====
+{
+  "status": "complete",
+  "scenario_count": 120,
+  "model": "mistral:7b",
+  "results": "results/impact_v26_comprehensive_mistral_scored",
+  "scoring": "offline_oracle_only"
+}
+PASS qwen: graph_rows=1800
+PASS llama31: graph_rows=1800
+PASS mistral: graph_rows=1800
+ALL V2.6 OFFLINE SCORES VERIFIED
+Sun Sep 20 18:26:00 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.58.03              Driver Version: 595.58.03      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:01:00.0 Off |                    0 |
+| N/A   25C    P0             81W /  600W |    9139MiB /  97887MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         1409595      C   ...llama/lib/ollama/llama-server       9130MiB |
++-----------------------------------------------------------------------------------------+
+V2.6_COMPREHENSIVE_COMPLETE
