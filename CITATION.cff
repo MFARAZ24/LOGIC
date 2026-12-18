@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use LOGIC, please cite the paper and the archived release."
+title: "LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace Electrical Systems"
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/MFARAZ24/AeroElecBench"
+# AFTER ZENODO: add the two lines below (remove the leading "# ") once the DOI exists
+# doi: "10.5281/zenodo.XXXXXXX"
+# date-released: "YYYY-MM-DD"
+authors:
+  - family-names: Shoaib
+    given-names: Muhammad Faraz
+    affiliation: Wichita State University
+  - family-names: Qasim
+    given-names: Muhammad
+    affiliation: Wichita State University
+  - family-names: Rizwan
+    given-names: Raisulhaq Mohammed
+    affiliation: Wichita State University
+  - family-names: Safdar
+    given-names: Rahmatullah
+    affiliation: Wichita State University
+  - family-names: Mohammed
+    given-names: Abdul Aleem
+    affiliation: Wichita State University
+  - family-names: Shaik
+    given-names: Muzammil Adnan
+    affiliation: Wichita State University
+preferred-citation:
+  type: conference-paper
+  title: "LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace Electrical Systems"
+  collection-title: "Proceedings of the IEEE Aerospace Conference"
+  year: 2027
+  conference:
+    name: "IEEE Aerospace Conference"
+    city: "Big Sky, MT"
+  authors:
+    - family-names: Shoaib
+      given-names: Muhammad Faraz
+    - family-names: Qasim
+      given-names: Muhammad
+    - family-names: Rizwan
+      given-names: Raisulhaq Mohammed
+    - family-names: Safdar
+      given-names: Rahmatullah
+    - family-names: Mohammed
+      given-names: Abdul Aleem
+    - family-names: Shaik
+      given-names: Muzammil Adnan

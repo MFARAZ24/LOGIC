@@ -2,11 +2,11 @@
 
 This repository holds the code, benchmark packages and frozen results for the paper
 
-> M. F. Shoaib, M. Qasim, M. A. Shaik, A. A. Mohammed, R. Raisulhaq, and R. Safdar,
+> M. F. Shoaib, M. Qasim, R. M. Rizwan, R. Safdar, A. A. Mohammed, and M. A. Shaik,
 > "LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace Electrical Systems,"
 > in *Proc. IEEE Aerospace Conference*, Big Sky, MT, 2027.
 
-Archived release: **DOI [TODO: Zenodo DOI after the first release]**
+Archived release: **DOI [AFTER ZENODO: put the DOI link here]**
 
 LOGIC asks whether a method can pick, from the changes observed between two ECAD revisions,
 the subset that an engineering request actually authorizes, or abstain when it cannot. Selected
@@ -111,4 +111,4 @@ See `CITATION.cff`, or cite the Zenodo DOI above.
 
 ## License
 
-Code: MIT (see `LICENSE`). Benchmark data and results: [TODO: e.g. CC BY 4.0].
+Code: MIT (see `LICENSE`). Benchmark data and results: MIT, same as the code.

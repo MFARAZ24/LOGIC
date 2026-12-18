@@ -1,0 +1,17 @@
+{
+  "title": "LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace Electrical Systems (code, benchmark and frozen results)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Code, synthetic benchmark packages (168 scenarios), 504 frozen LLM predictions, scoring outputs, exploratory post-hoc analyses and checksums for the IEEE Aerospace Conference 2027 paper LOGIC. All data is synthetic.",
+  "creators": [
+    {"name": "Shoaib, Muhammad Faraz", "affiliation": "Wichita State University"},
+    {"name": "Qasim, Muhammad", "affiliation": "Wichita State University"},
+    {"name": "Rizwan, Raisulhaq Mohammed", "affiliation": "Wichita State University"},
+    {"name": "Safdar, Rahmatullah", "affiliation": "Wichita State University"},
+    {"name": "Mohammed, Abdul Aleem", "affiliation": "Wichita State University"},
+    {"name": "Shaik, Muzammil Adnan", "affiliation": "Wichita State University"}
+  ],
+  "keywords": ["change impact analysis", "large language models", "benchmark", "ECAD", "aerospace electrical systems", "traceability", "MBSE"],
+  "license": "MIT",
+  "access_right": "open"
+}
