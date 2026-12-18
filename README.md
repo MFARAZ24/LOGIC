@@ -50,13 +50,6 @@ regime detection) are exploratory. See the paper's Threats to Validity.
 
 Apart from `results/impact_final_token_lexical_general/`, everything under `results/` at the repository root is from earlier development versions (v0.3 to v2.5) and is not used in the paper.
 
-## Verify the frozen artifacts
-
-```bash
-cd artifacts/logic-final-20260922
-sha256sum -c SHA256SUMS.txt
-```
-
 ## Re-score from frozen predictions (no LLM or GPU needed)
 
 ```bash
