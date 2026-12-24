@@ -4,7 +4,7 @@ title: "LOGIC: An LLM Benchmark for Intent-Grounded Change Impact in Aerospace E
 type: software
 version: "1.0.0"
 license: MIT
-repository-code: "https://github.com/MFARAZ24/AeroElecBench"
+repository-code: "https://github.com/MFARAZ24/LOGIC"
 # AFTER ZENODO: add the two lines below (remove the leading "# ") once the DOI exists
 # doi: "10.5281/zenodo.XXXXXXX"
 # date-released: "YYYY-MM-DD"
